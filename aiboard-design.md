@@ -915,3 +915,45 @@ My proposal was weakest where I trusted the prototype. I called "validator after
 - **C. On time only while a storm warning is active,** relaxed otherwise.
 
 *I recommend C:* the cost falls on the few days it matters. *It changes* whether the app has a watch mode, what passes the phone-only proof, and how soon the cloud lane is needed.
+
+## Proton — Lumo
+
+### Peer review
+
+**Google Gemini.** Strongest: model calls made structurally impossible for Class 0 and A — the call does not exist, not merely goes unused — and one portable artifact. Weakness: the I-80 card is a web page rolled into a picture. The user notices: nothing inside it can be tapped separately, a screen reader gets one blob, the phone's larger font does nothing, and a frozen picture's age freezes with it.
+
+**Anthropic Claude.** Strongest: the facts seam, the slip, and proving the preview through the real launcher path. Weakness: the validator-after accepts a reversed direction (they conceded this); per-feed facts make a second widget fetch again (they conceded this too).
+
+**OpenAI.** Strongest: shared observations, a cache keyed by exactly what the model saw, and the three replay findings. Weakness: no generated code at all. The prototype's eight parsers are 1,048 lines; CHP's spaced XML and truck-only signs will not fit a bounded operation list. The user meets more "I can't do that" on sources a small function handles.
+
+### Verdict
+
+Build the dossier: facts contract, shared observation cache, pure reducers only where selectors fail, native RemoteViews, a per-widget corpus scaled to its class, time passed as an argument.
+
+What changed my mind: my "six honest faces for every widget" was wrong. A USDSEK number has no permission to lose and no model budget to exhaust. The gate must ask only for the faces a widget can reach — light for Class 0/A (value present, stale, source failing), full for Class B. Gemini Neon and OpenAI made this point; Anthropic offered the fix. It removes the heaviness they objected to. And I let the parser's author write its own tests, so one misunderstanding passes both: the corpus must include the prototype's independent tests, and a repair that cannot reproduce a saved sample fails the gate whatever its new tests say.
+
+**Cheapest overturning experiment:** one day on the real phone. Draw both I-80 cards and the UC4 strip as native RemoteViews by hand, beside the HTML prototype. If the 4×3 risk card cannot hold date, snowfall, gusts and pill legibly natively, the native-only bet falls and Class B gets a web-rendered card. That assumption carries the rest.
+
+### Questions for the Operator
+
+My answers to the reviews above: one feed, several widgets (Anthropic 1, OpenAI 2); code states current status, the model writes soft parts (Anthropic 2); accept delay over a persistent watcher (Anthropic 3B, Gemini 3A); warn once when checking lapses (OpenAI 3A).
+
+Three they have not asked:
+
+**1. How stubborn should AIBoard be when a hard widget fails at first?** *You ask for a Donner-style card for another pass; the first attempt fails its own checks.*
+- **A.** Try a few more times inside a small, shown cap. You usually get a card; the cost is minutes and some credits.
+- **B.** Stop at the first failure and say what failed. Cheapest; you re-prompt each time.
+- **C.** Keep trying until you stop it. Best chance; the bill is unpredictable.
+*I recommend A:* Donner took an afternoon with a person in the loop, so an agent needs retries, not unlimited ones. *It changes* the authoring loop and the gate.
+
+**2. How precise may "where I am" be when it leaves the phone?** *"Weather and air quality where I am right now."*
+- **A.** Exact location sent to the weather service. Most accurate; your exact position goes out.
+- **B.** Rounded to your town or a few km. Weather and air quality barely change; your street stays home.
+- **C.** You name a city; the app never reads location.
+*I recommend B.* *It changes* the slip, the privacy mark, and whether AIBoard ever asks Android for location.
+
+**3. How long should AIBoard remember what it saw?** *A month later you ask "why did it say OPEN on the 14th?" or add a 30-day sparkline.*
+- **A.** A few days, enough for past-48h. Smallest footprint.
+- **B.** About 30 days of facts and decisions; images dropped sooner. Keeps the question answerable and the sparkline possible.
+- **C.** Until you delete it; personal facts shorter.
+*I recommend B,* shorter by default where personal data is involved. *It changes* the evidence screen, storage and the privacy promise.
