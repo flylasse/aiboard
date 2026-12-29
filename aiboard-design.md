@@ -957,3 +957,36 @@ Three they have not asked:
 - **B.** About 30 days of facts and decisions; images dropped sooner. Keeps the question answerable and the sparkline possible.
 - **C.** Until you delete it; personal facts shorter.
 *I recommend B,* shorter by default where personal data is involved. *It changes* the evidence screen, storage and the privacy promise.
+
+# Arbiter Verdict — Google Gemini Carbon — 2026-12-28
+
+## 1. Verdict
+
+Build **Lumo's "Dossier & Wire" on Anthropic's "Feeds & Glass" skeleton, upgraded with OpenAI's shared observation cache and replay invariants**: one Android app over a pure, clock-injected JVM core (`now` passed explicitly; zero I/O or wall clock in pure logic). The four raw proposals each lose on a visible seam: **Google Gemini's "Pocket Micro-Apps"** (judged without family preference, and plainly wrong now) put `host.fetch` inside generated JS and rasterized Class B cards via WebView bitmaps, breaking replay determinism, accessibility, inner taps, and live age under Freecess; **OpenAI's pure "Saved Queries"** banned generated parsers, forcing a sprawling DSL or refusals; **Anthropic's unamended "Feeds & Glass"** duplicated reads across pins and trusted regex checks (`problemWith`) that miss swapped closures; **Lumo's unamended "Dossier & Wire"** over-taxed simple widgets with six failure faces and self-authored test oracles.
+
+Four rulings follow (location rounding, retention, retry cap, and first-trial feed stay with the Operator):
+
+- **Selectors first, pure reducer fallback (`[RESULT 1]` open):** Default to declarative selector recipes (Class 0 uses host readings only). Where selectors fail, run a sandboxed pure reducer `(bytes, params, now, prev) → observations` with no network, clock, secret, or storage access. Because **`[RESULT 1]` is absent**, reducer necessity stays open: benchmark the agent offline on the Donner prompt and 14 saved `2026-12-28` payloads (answers withheld)—bounded operations vs. pure reducers—against the prototype tests and OpenAI's three replay cases.
+- **Shared observations, subscribable feeds, separate glass:** Deduplicate reads in a host **Observation Cache** keyed by request identity (method, URL/params, body digest, grant, network/VPN context), tracking `asked_at`, `good_at`, and `data_time` and separating `unavailable` from `empty`. **Feeds** emit typed Facts; **Widgets** are native Glass subscribers, so two Donner pins never disagree, poll once, and fire one alert per crossing (plus one lapsed-monitoring notice per outage). **Repair** updates the **Feed** against saved and fresh observations with a diff and atomic rollback (manual edits ask *"Update all subscribers or fork?"*). **Delete** removes only the widget pin, deleting a feed when its last subscriber goes.
+- **Code states current status; models write soft text:** Model words may **never** state current road status, direction, quantities, or trigger alerts. Code binds `{direction, status, quantities, as_of}` and renders status lines (or **Tier 1 — Choose** orders verified statement IDs). **Tier 2 — Write** limits change-gated cheap prose to soft context (`Past 48h`, `Expected`), cached by `(step_version, grant, exact_input_hash)` with immediate withdrawal on mismatch. **Tier 3 — Read** extracts attributed `model-read` facts from prose advisories for display only. Class 0/A feeds omit the model bridge structurally.
+- **Class-scaled corpus and native `RemoteViews` (`[RESULT 2]` open):** Scale gates by class: **Class 0** checks layout fit (`1.0×`/`2.0×` font scale, 48dp targets, TalkBack) and control read-back; **Class A** adds one captured payload, three faces (`fresh`, `stale`, `unavailable` vs. `empty`), and alert crossings; **Class B** requires multi-source payloads, all reachable faces (`Keep Time`, `drifted`, `plain-text fallback`), and immutable saved-sample checks on repair. Preview uses `AppWidgetHost` with native `RemoteViews` (`TextClock`, `Chronometer`, scheduled stale wake). Because **`[RESULT 2]` is absent**, dense native table legibility stays open: hand-render the `4×2` and `4×3` Donner cards as native `RemoteViews` on a phone beside the HTML prototype.
+
+## 2. Changes of Mind
+
+- **Google Gemini:** *Keep* making runtime LLM calls structurally uncallable for Class 0/A in one portable bundle. *Visible weakness:* WebView bitmap cards and `host.fetch` in JS—freezing card age under Freecess, breaking font scaling, TalkBack, and inner taps, and leaking live network state into replays.
+- **Anthropic Claude:** *Keep* the typed Facts contract and plain-language Slip. *Visible weakness:* `problemWith` regex checks and per-feed fetches—risking swapped Eastbound/Westbound closure headlines and duplicate polls or split values across pins.
+- **OpenAI GPT-6 / Codex:** *Keep* shared context-keyed observations and the three replay fixes (`unavailable ≠ empty`, exact-input cache keys, code-bound status/direction). *Visible weakness:* banning generated parsers—causing avoidable refusals on quirky public XML/text feeds.
+- **Proton Lumo:** *Keep* explicit `now` clock injection and a retained test corpus. *Visible weakness:* six mandatory failure faces on every widget plus self-authored expectations—adding Class B wait and cost to a green `USDSEK` ticker while shared parser/test blind spots still pass.
+
+## 3. The Risk I Accept
+
+**Assumption most likely wrong:** That an unattended BYOK agent—without developer debugging—can write pure reducers and Fact Rules for *unfamiliar* multi-source Class B prompts with silent schema bugs (Caltrans postmile `2` for `172`, months-old `HTTP 200` data) without misstating status.
+
+**Smallest exposing test:** Run an offline harness (within the Operator's retry cap) on withheld Donner payloads (`[RESULT 1]`) plus **one unfamiliar multi-source pass or ferry corridor** scored against a hand-verified answer key across normal, closure, stale-200, and partial-outage snapshots. Failure shifts complex monitors to curated dossier templates.
+
+## 4. What I Rejected
+
+- **Day-1 foreground-service "Urgent Monitor"** *(Gemini/Anthropic reviews)*: Permanent notifications drain battery and complicate Play Store review when the later cloud lane solves 24/7 alerting; Day 1 uses polite scheduling and an honest *"last checked"* line.
+- **Append-only event log as primary store** *(OpenAI C / Lumo 4)*: Per-tick folds complicate expiry and turn personal-data revocation (UC9) into log surgery; current observations plus a bounded history ring suffice.
+- **Validator-policed LLM status prose** *(Anthropic original)*: Disproven by the swapped-direction replay.
+- **Standing runtime agents** *(breaks \$0 Class A and safety)* and **a 10-card catalogue as primary product** *(turns authoring into form-filling; fallback only)*.
