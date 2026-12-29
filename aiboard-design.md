@@ -836,3 +836,36 @@ The last verified report said OPEN at 8:00. By 8:30 it has expired and the phone
 - **B. Show it on the card only.** Fewer interruptions, but you have to look to know monitoring has lapsed.
 
 **I recommend A** for widgets where you asked for alerts. Send one warning when the phone detects the gap and wait for monitoring to recover before allowing another. A sleeping phone may detect the gap late.
+
+## Google — Gemini Neon
+
+### 1. Peer Review
+
+- **Anthropic Claude ("Feeds & Glass"):** *Adopt:* Freezing a typed, timestamped **Facts** seam between fetching and display, plus the plain-language **Slip**. That makes repair (UC7), rehearsal (UC8), privacy marks (UC9), and a later cloud move structural. *Weakness:* Per-feed fetch isolation and regex prose checks (`problemWith`). Pinning two widgets on one source duplicates phone fetches and can show conflicting numbers, while regex checks still miss subtle safety contradictions.
+- **OpenAI GPT-6 ("Saved Queries"):** *Adopt:* Shared observations across pins, separating "unavailable" from "empty," exact-input LLM cache keys, and code-assembled safety claims. Its `poc/i80-donner` replays caught real bugs—phantom outage alerts, stale snow totals surviving cooldown, and reversed EB/WB closures passing `problemWith`. *Weakness:* Banning all generated code. Messy feeds like `chp.js` (spaced XML attributes, PII scrubbing, hold mining) and `caltrans-signs.js` (truck-sign filtering, milepost coalescing) will trigger frustrating "honest no" refusals on valid prompts or constant app releases for niche operators.
+- **Proton Lumo ("Dossier & Wire"):** *Adopt:* Passing `now` explicitly into pure steps, a retained sample **corpus**, and the three-tier model boundary (choose IDs, write checked soft text, read prose into non-gating facts). *Weakness:* Gate heaviness. Making an unattended agent produce reducers, rules, layouts, and a full corpus covering six failure faces, 2× font scale, contrast, and RTL before pinning risks slow runs, wasted authoring credits, and false rejections on usable widgets.
+
+### 2. Verdict
+
+Build **Anthropic's "Feeds & Glass" core** (Facts seam, selector recipes first with pure I/O-free JS reducers only when needed, native `RemoteViews` glass, plain-language Slip) upgraded with **OpenAI's shared observation store and exact-input caching** plus **Lumo's three-tier safety boundary and lean sample corpus**.
+
+**Where my original proposal was weakest:** Re-scoring against UC7–UC11 and inspecting `poc/i80-donner` led me to abandon three bets: (1) **HTML-to-bitmap cards** (breaks per-element taps, TalkBack, font scaling, live age under Freecess, and doubles renderers); (2) **generated JS calling `host.fetch`** without a Facts seam (undermines repair, rehearsal, and privacy); and (3) **cloud push-wake assumptions** contradicting phone-only day one.
+
+**Cheapest overturning experiment:** A half-day offline benchmark (no Android UI) giving an authoring agent the UC2 prompt and 14 saved `2026-12-28` payloads without `src/`. Run 5 trials with bounded operations only and 5 with pure JS reducers against the `poc/i80-donner` tests plus OpenAI's three failure cases. If **bounded operations** pass ≥ 4/5 runs, drop JS reducers and adopt OpenAI's Model B. If **JS reducers** fail ≥ 3/5 runs, pivot to Lumo's Catalogue fallback with hand-tested built-in complex feeds.
+
+### 3. Questions for the Operator
+
+1. **Card look vs. native reliability (UC2–UC4):** Picture your I-80 card beside your clock/ADB strip. How much custom styling do you want?
+   - **A (Recommended — reliability and accessibility outweigh web styling):** *Native Android building blocks only.* Gains one reliable renderer under Freecess, per-element taps everywhere, font scaling, and live ages. Costs bespoke fonts and freeform layouts.
+   - **B:** *Allow HTML/CSS for rich passive cards,* keeping native views for clocks, lists, and controls. Gains visual freedom. Costs per-element taps on those cards, font scaling, and a second renderer.
+   - *Changes:* One native renderer vs. a dual native + WebView pipeline.
+
+2. **Safety phrasing vs. natural prose (UC2):** When I-80 is `CLOSED` eastbound and `OPEN` westbound, how should current status be written?
+   - **A (Recommended — safety cards must never misstate a closure):** *App-assembled phrasing for hard facts* (status, direction, numbers); AI only summarizes softer 48h/outlook context. Gains near-zero hallucination risk and fewer AI calls. Costs telegraphic status lines.
+   - **B:** *AI writes all card text,* guarded by automated checks. Gains smoother prose. Costs a small risk unexpected phrasing slips through.
+   - *Changes:* Statement-ID assembly vs. freeform checked prose in Class B.
+
+3. **Overnight alerts vs. battery on Day 1 (UC6):** While AIBoard runs phone-only and your Samsung sleeps overnight, I-80 flips to `CLOSED` at 2 AM.
+   - **A (Recommended — keeps Day 1 lean until the cloud lane handles 24/7 monitoring):** *Battery-polite polling by default.* Accept delayed overnight alerts (showing "last checked" honestly). Gains normal battery, no persistent icon, and a cleaner Play Store path. Costs late overnight alerts.
+   - **B:** *Per-widget "Urgent Monitor" keep-alive mode* to fight Freecess. Gains timely 2 AM alerts without a server. Costs extra battery/data and a persistent notification.
+   - *Changes:* Whether Day 1 builds a foreground-service wake tier alongside standard background jobs.
