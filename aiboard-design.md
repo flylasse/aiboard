@@ -2,6 +2,8 @@
 
 > **Document Purpose:** This is a portable, multi-model architecture design brief and handoff note. It synthesizes the lessons from two existing repositories in `c:\work` (`signalboard` and `status-feeds`), defines the product vision for a single, radically simplified Android app (**AIBoard**), and invites multiple frontier AI models (Google, Anthropic, OpenAI, Proton) to first audit the brief for omitted use cases and then independently contribute their highest-conviction, high-level architecture recommendations under `# Architecture Recommendations`.
 
+> **Revision, December 28, 2026:** After the Step 1 gap audit by Anthropic Claude, the Operator approved the **Scope Decisions** and **Use Cases 7–11** now in Section 2. Recommendations written before this revision (Google Gemini) cover UC1–UC6 only. The Operator also stated the **Two-Fold Query** principle, now at the start of Section 2, and approved the **Retrieval Methods** menu and the **Propose, Then Redirect** authoring flow that sit beside it.
+
 ---
 
 ## 1. Context & Prior Art in `c:\work`
@@ -30,6 +32,35 @@ Channel Steve Jobs' famous CD-burner design review: *"Here's the square. Here's 
 
 The modern customizable glanceable-information app should not ask users to choose plugin types, paste JSON paths, map slot prefixes, or manage cloud deployments. **Natural language is the interface; the app handles the engineering silently.**
 
+### The Two-Fold Query (Core Principle)
+
+Stated by the Operator on December 28, 2026. Every widget starts as one natural-language query, and authoring turns it into two frozen parts:
+
+1. **A deterministic data fetch.** Which sources to read, how often, and how to reduce what they return to facts. No language model runs here.
+2. **A deterministic LLM processing step for that data,** where the widget needs one. A fixed prompt, a fixed output shape and a check, applied to the fetched data.
+
+The schedule repeats the fetch. It must not repeat the LLM call. The processing step runs only when the fetched data has changed, and its answer is kept and reused until the data changes again, so the same data never costs a second call.
+
+"Deterministic" for the LLM step means that the step is fixed and its result is stored. A model's wording on a fresh call is not repeatable, which is why the answer is stored and checked instead of asked for again.
+
+### Retrieval Methods: A Short, Closed Menu
+
+Approved by the Operator on December 28, 2026, from the discussion with Anthropic Claude. The deterministic data fetch of the Two-Fold Query draws on a short, closed list of retrieval methods. A method says how data arrives and nothing more.
+
+| Method | Covers | When |
+|---|---|---|
+| **Web fetch** (optionally chained) | Any read over HTTP or HTTPS that returns one complete response: REST APIs, JSON, XML, CSV, RSS and Atom, and HTML pages that arrive complete. GET, or POST only where it is a way of asking (a GraphQL query, a search form). Never a write. | Day 1 |
+| **Device reading** | Battery, network, VPN, ADB state, location, next alarm, calendar, steps | Day 1 |
+| **Image fetch** | Still images, such as a webcam frame | Day 1 |
+| **Keyed or signed-in web fetch** | UC5 | Later (see Scope Decisions) |
+| **Another feed's facts** | The opt-in cloud lane: one small GET | Later (see Scope Decisions) |
+| *No method* | Pages that build themselves in a browser, live streams, sources that forbid automated reading | The honest no (UC11) |
+
+- **Processing is not a retrieval method.** Signalboard's four plugin types mixed where data comes from (`REST`, `SYSTEM`) with what processes it (`PYTHON`, `SHELL`). AIBoard keeps the two apart: whatever arrives, by any method, is turned into facts in one shared way, and the LLM processing step sits on top. A clock is not retrieval either; the widget draws it.
+- **Combinations come free.** A widget may mix methods, because each one ends in facts and the mixing happens there.
+- **The release boundary.** A new widget never needs an app release. A new retrieval method does, and so does a new device reading (CPU temperature, say). Until then, a request that needs one gets the honest no.
+- **The menu stays short.** Every method brings its own checks, its own wording when the user approves a widget, and its own privacy class. Signalboard's list is not a target to match.
+
 ### Core User Experience (Two-Surface App)
 1. **Board / Prompt Studio (Primary Surface):**
    - A single prompt bar to describe what you want displayed, how it should look, how fresh it should be, and (optionally) when it should notify you or what tapping an element should do.
@@ -38,7 +69,25 @@ The modern customizable glanceable-information app should not ask users to choos
    - Saved prompts/queries live cleanly alongside their approved, finalized widget artifacts (inspect, tweak, pause, delete, or re-pin—no app rebuild ever required).
 2. **Settings (Secondary Surface):**
    - **AI Provider Keys (BYOK):** Enter one or many AI API keys (supporting OpenAI-compatible and Anthropic wire formats, e.g., Proton Lumo, Google Gemini, OpenAI, Anthropic, or routers) with priority order and simple budget/willingness-to-spend guardrails.
-   - **Source Credentials Vault:** Encrypted storage (Android Keystore) for non-AI data-source keys/tokens (e.g., OpenWeatherMap or personal API tokens) prompted on demand during widget authoring.
+   - **Source Credentials Vault:** Encrypted storage (Android Keystore) for non-AI data-source keys/tokens (e.g., OpenWeatherMap or personal API tokens) prompted on demand during widget authoring. *(Roadmap, not day 1. See Scope Decisions.)*
+
+### Authoring Flow: Propose, Then Redirect
+
+Approved by the Operator on December 28, 2026, from the discussion with Anthropic Claude. It refines the Board / Prompt Studio surface above.
+
+- **The app proposes.** Its first answer to a prompt is the live preview plus a plan in plain words: where the data will come from, how often, and whether a language model will process it. For example: *"I'll read Caltrans' signs and the CHP log every 15 minutes and the weather service hourly. A model writes three short lines when something changes."* The user is never asked to pick a retrieval method.
+- **The user may redirect.** *"Definitely get this from source X"* is a first-class answer, because the user may have done their own research. The app tries X first and keeps it if it passes its checks. If X fails (old timestamps, automated reading forbidden, a key needed), the app says so and gives the reason. If the app finds something better than X, it says that too and the user chooses. The I-80 work is the precedent: eleven X accounts were suggested, and the audit found five agencies already publishing free structured feeds.
+- **The app asks only when the answer changes cost, privacy or meaning:** a permission, grant or key is needed; a language model would run at run time; or two sources would answer the same question differently.
+- **The same holds for the LLM processing step.** The user says what matters (*"only chain controls, skip travel times"*). The app writes the fixed prompt and its check, and shows the result. The prompt stays out of the way unless the user asks to see it.
+
+### Scope Decisions (Operator, December 28, 2026)
+
+Settled during the Step 1 gap audit. Every architecture is judged against them.
+
+- **Audience: operator first, publishable later.** The first release is sideloaded for one Operator. One-time `adb` grants and pasted tokens are acceptable. No design choice may block a later Play Store release.
+- **Runtime placement: phone only first.** Everything must work with no backend. Opt-in, per-widget execution in the Operator's own cloud is a welcome later addition, once the concept is proven on the phone alone. The architecture must not close that door.
+- **Source credentials: not day 1.** Until the Source Credentials Vault ships, a request that needs a user-supplied source key or sign-in gets the honest no (UC11). UC5 stays in the vision and on the roadmap. AI provider keys (BYOK) are day 1.
+- **Not in scope for now:** actions on systems outside the phone (webhooks, smart-home controls; the OS deep links and setting toggles of UC4 stay in scope), and sharing or importing widgets between people.
 
 ### Six Canonical Use Cases (Every Architecture Must Ace All Six)
 
@@ -61,10 +110,35 @@ The modern customizable glanceable-information app should not ask users to choos
 - **Use Case 5 — Authenticated & Private Personal Data (The "Non-AI Secrets & Privacy" Test):**
   *"Show my current OpenWeatherMap temp and UV index (using my API key)"* or *"Show my remaining monthly grocery budget from my personal API token."*
   → During prototyping, the app cleanly requests the source credential, stores it encrypted in Android Keystore, injects it at runtime **without ever exposing the raw secret to an LLM or exported bundle**, and keeps private data strictly private (never exposed on an unauthenticated public URL).
+  *Phasing: not day 1 (see Scope Decisions). It stays in the vision and on the roadmap, so the day-1 design must leave room for it.*
 
 - **Use Case 6 — Cross-Cadence Mashup & Change-Driven Notifications (The "Active Personal Radar" Test):**
   *"Combine my phone battery (live), USDSEK (hourly), and I-80 Donner Pass status (every 15 min during storms) in one dashboard strip — let me tap to refresh on demand (with cooldown), and send me an Android notification immediately if I-80 flips to CHAINS/CLOSED or USDSEK drops below 10.50."*
   → Tests independent per-source refresh lifecycles inside a single widget (fast battery updates must never trigger LLM calls or re-poll FX), on-demand refresh with cooldown, and **proactive data-change notifications** fired deterministically at \$0 extra AI cost.
+
+### Additional Canonical Use Cases (UC7–UC11)
+
+Added December 28, 2026, after the Step 1 gap audit, and approved by the Operator. An architecture must handle these as well as UC1–UC6.
+
+- **Use Case 7 — Source Drift & One-Tap Repair (The "Day-90" Test):**
+  *Three months after pinning, the highway patrol changes its XML, or a road-weather feed keeps answering `HTTP 200` with months-old timestamps.*
+  → The widget notices through deterministic checks (no AI), says so on its face instead of showing old data as fresh, and offers a one-tap AI repair. The repair is tested against saved and fresh samples, shown to the user before it replaces the working version, reversible, counted against the authoring budget, and unable to widen what the widget may access without a new approval.
+
+- **Use Case 8 — Rare-State Rehearsal & Evidence (The "Clear-Day" Test):**
+  *"Show me this card with I-80 CLOSED, and prove the chains alert would fire."* / *"Why does it say OPEN?"*
+  → On a day when nothing is happening, the user can preview any state the widget can show, dry-run every alert, and tap through to the evidence: which source said what, as of when, which rule decided, and whether a language model or rules wrote the text. This is what makes AI-written Fact Rules checkable by someone who is not a developer.
+
+- **Use Case 9 — Personal Context (The "Where I Am, What's Mine" Test):**
+  *"Weather and air quality where I am right now."* / *"My next calendar event, my next alarm and today's steps."*
+  → Sources can depend on device context (location, time zone, locale), and on-device personal data is read through Android's permissioned providers, with each permission requested in plain words during authoring. Personal data never reaches a language model and never leaves the phone unless the user allows it for that widget. Sign-in (OAuth) sources follow the Source Credentials Vault phasing.
+
+- **Use Case 10 — Charts, History & Images (The "Show Me" Test):**
+  *"USDSEK with a 30-day sparkline."* / *"The Donner Summit webcam next to the I-80 status."* / *"Battery over the last 24 hours."*
+  → Needs bounded local history per data point (beyond the 48h `state_changes`), charts drawn with no runtime AI, and an image pipeline (fetch, cache, downscale within home-screen limits) with an honest age on every image.
+
+- **Use Case 11 — Infeasible Requests (The "Honest No" Test):**
+  *"All S&P 500 quotes, free, no key"* where no lawful free keyless source exists, or *"toggle Wi-Fi from the widget"*, which Android forbids.
+  → The app says in a sentence what it cannot do and why, and offers the nearest thing it can do (a subset, another source, a deep link in place of a toggle, "this needs an API key, which a later release will hold"). It never fakes data, never scrapes a source that forbids it, and never pins a widget it could not verify.
 
 ### Budget-Mindful Execution & Cost Intelligence
 When building a widget, the app must automatically classify each source and workload and ration resources intelligently:
@@ -81,7 +155,7 @@ When building a widget, the app must automatically classify each source and work
 We are looking for **high-level end-to-end architectures** (not low-level class diagrams) that would genuinely impress Steve Jobs *and* the best mobile/AI engineering managers in late 2026:
 
 1. **Radical Simplicity ("The Square & The Burn Button"):** Zero leaky abstractions (no user-facing JSON paths, plugin types, Gradle rebuilds, or manual cloud CLI setup).
-2. **Full Use-Case Coverage Without Rebuilds:** Cleanly solves all six canonical use cases (UC1–UC6)—including device-local telemetry, interactive widget controls (e.g., clickable USB Debugging), keyed private sources, bulk 500-item lists, rich AI cards, and data-change notifications—inside one cohesive Android app.
+2. **Full Use-Case Coverage Without Rebuilds:** Cleanly solves all canonical use cases (UC1–UC11, phased per the Scope Decisions in Section 2)—including device-local telemetry, interactive widget controls (e.g., clickable USB Debugging), keyed private sources, bulk 500-item lists, rich AI cards, data-change notifications, one-tap repair after source drift, rare-state rehearsal with evidence, personal context, charts and images, and an honest no for infeasible requests—inside one cohesive Android app.
 3. **Budget & Battery Discipline:** Strict separation of authoring-time compilation vs. runtime execution; zero runtime LLM calls for Class 0/A and threshold alerts; independent per-source cadences; change-gated cheap rationing for Class B; respects Android Doze and Samsung Freecess.
 4. **Truth, Safety & Honesty:** Deterministic ground truth where accuracy matters (never let an LLM hallucinate an open road), prompt-injection isolation (untrusted web notices are data, never instructions), secret hygiene (source tokens never leak to LLMs or public endpoints), and read-time freshness/staleness that never lies.
 5. **Visual Taste:** Output quality must rival or beat the I-80 prototype screenshots out of the box—not look like a utilitarian 2014 developer grid.
@@ -102,7 +176,7 @@ When this document is passed to another model (Anthropic, Google, OpenAI, Proton
 1. Once the user confirms scope (or immediately if you identify no material omissions), **do not edit or remove** any prior model's recommendations.
 2. Append your own **H2 section** at the bottom of `# Architecture Recommendations` titled:
    `## Design Recommendations by Model: <Your Model Name>`
-3. Present **only the top high-level architectural contenders** (typically 3–4 genuinely distinct end-to-end options) that meet the Steve Jobs bar, compare their trade-offs honestly across UC1–UC6, and state your top recommendation. Keep the altitude strategic and crisp—no boilerplate or low-level code dumps.
+3. Present **only the top high-level architectural contenders** (typically 3–4 genuinely distinct end-to-end options) that meet the Steve Jobs bar, compare their trade-offs honestly across UC1–UC11 and the Scope Decisions, and state your top recommendation. Keep the altitude strategic and crisp—no boilerplate or low-level code dumps.
 
 ---
 
@@ -321,3 +395,165 @@ If we were shipping **one** product tomorrow that honors Steve Jobs' obsession w
 |---|---|---|
 | **`signalboard`** | Android home-screen lifecycle know-how (`AppWidgetManager` sizing/rebind, rotated column geometry, boot recovery, Samsung Freecess wake patterns, native `TextClock` delegation, on-device system sensors for battery/VPN/ADB, tap-to-refresh cooldowns, and Android Keystore upgrade path for secrets). | The 18-module / 384-file bureaucracy, Chaquopy Python runtime, `SHELL` plugins, 10 rigid XML `RemoteViews` grids, manual JSON-tree Source Wizard, and manual Shape/Slot/Style Studio UI. |
 | **`status-feeds`** | Deterministic Fact Rules vs. LLM narration boundary, read-time `age_minutes`/`stale`, `Keep Time` carryover, rolling 48h `state_changes`, separate `outlook`, change-gated cheap-LLM rationing, two-wire-format BYOK failover (`OpenAI-Compatible` + `Anthropic`), and the universal JSON output contract. | Hand-authored per-feed repos/YAML files, manual GCP/Cloud Scheduler CLI plumbing for end users, and forcing users to wire third-party apps like KWGT to see a widget. |
+
+---
+
+## Design Recommendations by Model: Anthropic Claude (Fable 5.2)
+
+*Written December 28, 2026, after the Step 1 gap audit. Judged against UC1–UC11 and the Scope Decisions in Section 2: operator first, phone only first, the cloud door left open, source credentials later.*
+
+### The Recommendation in One Paragraph
+
+Build **"Feeds & Glass"**. A widget is saved data with three parts. **Feeds** turn sources into typed, timestamped facts, each feed on its own cadence. **Glass** draws those facts with native Android views. A **slip** lists everything the widget may touch; the user approves it once and the app enforces it from then on. A frontier model works only when a widget is authored or repaired. At run time the phone fetches, runs small pure functions, compares and draws, and it calls a cheap model only when a Class B input has changed. That is the Two-Fold Query of Section 2 made concrete: authoring fixes the fetch and the model step, and the schedule repeats only the fetch. What gets frozen at authoring is a contract (the facts), not a program. That one choice is why repair (UC7), rehearsal (UC8), privacy marks (UC9) and a later move to the cloud come out of the design instead of being added to it.
+
+### What I Checked in the Repos, and What It Changes
+
+| Finding | Consequence |
+|---|---|
+| The I-80 POC is 2,683 lines of source, not ~500: 1,048 in eight source parsers, 635 in rules, history and outlook, 195 in the prompt and validator. It has 885 lines of tests over 14 saved payloads, and it took an afternoon with the Operator in the loop. | A UC2-class widget is a tested program. Authoring one is an agent's job with tools and checks, not a single model reply. |
+| Seven of its eight parsers are already pure functions of text (`parseChp(text)`, `parseSigns(text, { now })`). Only `x.js` fetches. | Generated code does not need network access. The POC already has the shape recommended below. |
+| One poll of its 12 sources is about 450 KB (the saved 2026-12-28 payloads; the NWS gridpoints alone are 193 KB), and it polls all 12 on every tick. At its day and night cadence that is about 75 ticks a day, about 1 GB a month before compression. | Fine in a data center, wrong on a phone. Per-source cadence and conditional requests are required there, and this is the honest case for the later cloud lane. |
+| The POC's model never sees a source. It gets about 5.6k tokens of reduced facts, returns five strings, and `problemWith` checks them against the direction facts. | "Facts in, text out, validator after" is the seam that makes a cheap model safe. |
+| Freshness is computed in `view()` at the moment someone GETs the feed. | A home screen has no such moment. The launcher shows the last RemoteViews for as long as the process stays frozen, so a painted "Age: 17m" turns into a lie. The glass has to tell time by itself. |
+| Signalboard has one tap target per widget today (refresh on `widget_root`); per-element control is a draft spec. That spec's rule, "snapshots are observations, never intentions" (observe, write, settle, read back), and its Availability answer with a reason both carry over. It also records that USB debugging is writable only with `WRITE_SECURE_SETTINGS` (one `adb` grant) and that an app cannot toggle Wi-Fi, Bluetooth or hotspot. | UC4's toggle is real for an operator on day 1. The radios are honest-no cases (UC11). |
+| Signalboard is 210 tracked Kotlin files, about 30.5k lines (the 384 on disk include IDE `bin/` copies). Its `app` module is about 5.9k lines, and about 4.7k of those are the Studio screens that natural language replaces. | The parts worth keeping are small: the widget provider's lifecycle handling, the rotated-strip geometry, the clock slot, the cooldown and the circuit breaker. |
+
+### Where This Differs from the Section Above
+
+I agree with the Gemini section on the core: compile once and run cheap, cloud-only is out, taps must be native and per element, the host enforces the budget, and most of its salvage list stands. Five differences:
+
+- **Generated code does no I/O.** Above, `pipeline.js` calls `host.fetch`. Here the manifest declares what to fetch and the host fetches it; generated code is a pure function from bytes to facts. A URL or a secret is then never within reach of generated code, saved samples replay exactly, and the same function can run somewhere else later.
+- **The rich card is native too.** Above, UC2 is HTML rasterized to a bitmap. A bitmap has one tap target, gives TalkBack one description to read, ignores font scaling, freezes its age line, and needs a WebView rendering in the background, the kind of work Freecess freezes. Both I-80 cards are a header, a badge, a headline, labeled sections, aligned rows, pills and a footer. Native views draw all of that.
+- **RemoteViews first, Glance optional.** As far as I know Glance has neither `TextClock` nor rotation. Both need RemoteViews interop, and Signalboard already does both in XML. *Verify against the current Glance release.*
+- **Authoring is the injection surface.** The compiler reads untrusted pages while it holds tools. The defense is the slip, which is enforced by the host and cannot be talked past.
+- **Push needs a sender.** A "push wake" from a personal cloud needs an FCM project or a relay. With phone-first decided, the later lane should start as pull: the phone GETs one small facts document.
+
+---
+
+### Contender 1: "Feeds & Glass" — A Facts Contract, Recipes First, Native Glass *(recommended)*
+
+**The Bet:** *Freeze a contract, not a program. If every pixel, alert and sentence depends only on typed facts, everything upstream can be repaired and everything downstream can be rehearsed.*
+
+```text
+  AUTHORING and REPAIR                       (best model the user has, their key)
+  prompt ──► compile agent ── tools: probe · run · render · device · ask
+                  │   gate: data fresh? samples pass? fits? alerts rehearse?
+                  ▼
+  ┌───────────────── WIDGET  (saved data, never an APK change) ────────────────┐
+  │ FEEDS   sources + cadence (the host fetches) ─► selectors or pure reducer  │
+  │         ─► FACTS: typed · as_of · source · privacy mark · bounded history  │
+  │ RULES   Fact Rules · alerts · change gate · cadence rules (all over facts) │
+  │ MODEL   gated: facts ─► text · prose ─► model-read facts · check after     │
+  │ GLASS   view tree of about a dozen primitives, bound to facts              │
+  │ SLIP    hosts · device readings · permissions · actions · what a model sees│
+  │ PROOF   saved samples · checks · rehearsal states · earlier versions       │
+  └────────────────────────────────────────────────────────────────────────────┘
+                  ▼
+  RUNTIME on the phone          (no model call unless a Class B input changed)
+  per-feed scheduler ─► fetch ─► reduce ─► facts store ─► rules ─► notification
+                                                └──────► RemoteViews on the home screen
+```
+
+- **How It Works:**
+  - **Facts are the seam.** Each feed produces a small typed document in the shape status-feeds already publishes (a status word, values, `state_changes`, `outlook`, per-source `ok` and `as_of`). Every fact carries the data's own time, its source, how it was decided (by a rule or read by a model) and a privacy mark: public, device or personal. Glass, alerts, the change gate, narration, history, the evidence view and rehearsal read facts and nothing else. Fetching and parsing sit before the seam and can be replaced without touching anything after it. A feed is also the unit of cadence, health, budget and, later, placement.
+  - **Recipe first, reducer when needed.** Most sources need only a declared fetch and selectors (a JSON path, an XML or HTML query, a CSV column) plus small expressions. When a source defeats selectors, as CHP's log does, the compiler writes a *reducer*: a pure function `(bytes, params, now, previous state) → facts`, run in a sandbox with no network, no clock and no storage. Chained fetches (NWS lists its latest forecast discussion, then serves it) are declared in the manifest and limited to approved hosts. The candidate sandbox is Jetpack's `androidx.javascriptengine`, an isolated process with no network by design, with QuickJS as the fallback. *Verify in the first build, including from a background wake.*
+  - **A frozen, gated model step, in two uses.** This is where the second half of the Two-Fold Query lives. *Narration* takes facts in and returns text. *Reading* takes a prose source in (a forecast discussion, a posted notice) and returns facts marked **model-read**. In both uses the prompt and output shape are fixed at authoring, the step runs only when its input has changed, and the answer is stored against that input, so the same input never costs a second call or yields a different sentence. Both are checked after the call. Model-read facts have three limits: the evidence view shows them as read by a model; no hard fact (one decided by Fact Rules) and no safety alert may depend on one; any other alert that does says so in its notification. The reading step has no tools and a fixed output shape, so text planted in a source can at worst produce a wrong soft fact. For I-80 that means a model may sum up what the forecasters expect, and it never decides OPEN or CLOSED.
+  - **Glass that tells its own time.** The view tree maps to nested RemoteViews: text, value, badge, pill, row, column, divider, list, clock, age, rotated strip, tappable chip, image. Clocks are `TextClock`. Age is the data's absolute time, plus a native `Chronometer` where a running age is wanted, and one scheduled wake flips the widget to its stale look when the stale limit passes. If the process never runs again, the home screen still tells the truth. Sparklines and charts are drawn in-process to a small bitmap, and fetched images use the same image primitive. The in-app preview applies the very RemoteViews the launcher will receive, so preview and home screen cannot disagree. Android fixes widget providers in the manifest, so the app ships a few shells (strip, tile, card, column) and binds a saved widget to one when it is pinned.
+  - **A compile agent with a gate.** The agent has five tools: probe a URL (the host fetches it and saves the sample), run a recipe or reducer on a sample, render glass at a size and get back the picture and its measurements, read a device capability, and ask the user. **Add to Home Screen** lights up only when a deterministic *gate* passes: every source answered with a fresh data time, reducers reproduce their saved samples, the glass fits at its smallest and largest size, every alert fires in at least one rehearsal state and stays silent in another, and feeds without a model step have no path to a model. A gate that cannot pass is the honest no (UC11), with its reason. Source discovery uses the provider's own web search where the key offers one; otherwise the model's knowledge, shipped source guides and live probing, because the two wire formats carry no search. Authoring and repair spend against their own budget, separate from the runtime budget. A UC2-class compile runs for minutes, so it is a resumable job with visible progress.
+  - **Propose, then redirect.** The agent follows Section 2's authoring flow. Its first answer is the preview plus the plan in plain words, which is the slip seen early. A source the user names is probed first and kept if it passes the gate; if it fails, the reason is the gate's own. The ask tool is used only when the answer changes cost, privacy or meaning. For the model step, the user says what matters and the agent writes the fixed prompt and its validator.
+  - **The slip.** One screen at Add time, in plain words: which hosts the widget reads, which device readings and permissions it uses, what it can open or change, and what a model will be sent. The host enforces it from then on, and a refinement or repair that widens it needs a new approval. Nothing a web page says to the compiler can add a host, an action or a recipient without showing up there. The slip is also where outside actions and imported widgets would be approved if they ever come into scope.
+  - **A closed menu of retrieval methods.** This is Section 2's menu: web fetch, device reading and image fetch on day 1, keyed fetch and another feed's facts later. Each method has its own gate checks, its own slip line and its own privacy class, which is why the menu stays short. Device readings (battery, network, VPN, ADB state, location, next alarm, calendar, steps) are provided by the host. The compiler selects them and never writes them, so Class 0 involves no generated code at all. Signalboard's `PYTHON` and `SHELL` do not return as methods: they were processing, and the reducer has that job. A request that needs a method the app lacks ends at the gate as an honest no.
+- **How It Handles UC1–UC11:**
+  - *UC1 (USDSEK):* One recipe and one value primitive (8sp, bold, green). No reducer, and no model after authoring.
+  - *UC2 (I-80):* Reducers for the awkward sources, Fact Rules for the status word, change-gated narration with a validator, a native card. It runs on the phone with per-source cadence. Data use is the open risk (see the trade-offs).
+  - *UC3 (S&P 500):* One daily bulk fetch into a native collection list. The model picks design tokens within contrast limits. If no lawful free keyless source exists, UC11 applies.
+  - *UC4 (Device + clocks + ADB):* `TextClock`, the rotated strip, device feeds, the exit IP fetched from the phone, and an ADB chip that opens Developer options, or toggles with read-back once the `adb` grant exists.
+  - *UC5 (Keyed sources, later):* The slip already binds a secret to the one host it may be sent to, and a reducer never sees a request header. The vault that holds AI keys on day 1 holds source keys later. The added work is the authoring flow, not the storage.
+  - *UC6 (Mashup + alerts):* Three feeds on three cadences behind one glass. Alerts are predicates on fact transitions, evaluated by the host on each feed tick, with a cooldown. "Every 15 minutes during storms" is a cadence rule over facts. An alerting feed that goes stale sends one notification saying it can no longer see.
+  - *UC7 (Repair):* Each source carries checks: shape, the data's own timestamp, ranges. Health is ok, carried (Keep Time), failing or drifted. Repair re-runs the agent for one feed. The result must reproduce the old samples wherever the format is unchanged and must emit the same facts schema, so glass and alerts are untouched. The user sees the facts before and after, approves, and can roll back.
+  - *UC8 (Rehearsal + evidence):* Rehearsal swaps in a fact set: a saved day (the December 28 blizzard payloads) or a state built from the schema's own values (`CLOSED`, `CHAINS`). Alerts dry-run as labeled test notifications. Tapping the footer opens the evidence: each fact, its source, its time, the rule that decided, and a link to the official page.
+  - *UC9 (Personal context):* Device feeds carry the personal mark. Location can fill a source URL, rounded to a setting. The model step and any later cloud placement accept only public inputs unless the slip says otherwise. At authoring the model sees the shape of personal data, never its values.
+  - *UC10 (Charts + images):* A bounded history ring per numeric fact (retention is a setting), sparklines drawn without a model, images cached and downscaled. An image with no data time is labeled "fetched", not "as of".
+  - *UC11 (Honest no):* The gate. The outcomes are built, built with a named substitution, needs something (a permission, the `adb` grant, a key in a later release), or cannot, with the nearest thing offered.
+- **Why Steve Loves It:** One prompt, one preview, one approval screen, one button. Every widget looks like it came from the same hand, keeps time without the app, and answers "why does it say that?" with a tap.
+- **Honest Trade-Offs (EM Reality Check):**
+  - *The native ceiling.* RemoteViews offers the system font families and no arbitrary CSS. Taste has to come from disciplined tokens: a type scale, spacing, color roles. When a look needs something new, the fix is a new primitive, not an HTML door.
+  - *An agent writing UC2-class reducers unattended is unproven.* The POC had a person in the loop. Samples and the gate catch wrong output; they do not make the agent succeed.
+  - *Phone data and battery for 12-source feeds.* About 450 KB per naive poll is a measured starting point, not a guess. Per-source cadence and conditional requests have to bring it down.
+  - *Doze-bounded alerts.* On the phone alone, an overnight alert can be late by whatever the OS allows an idle app. The widget shows when it last checked. The cloud lane is the cure.
+  - *Two authoring tiers.* The compiler must choose between recipe and reducer. A wrong choice costs authoring time, not correctness.
+
+---
+
+### Contender 2: "Pocket Programs" — Sandboxed Program + Web Card *(the section above's pick, re-scored)*
+
+**The Bet:** *Models write JavaScript and HTML best, so let every widget be a small program with a web-drawn card.*
+
+- **What Holds Up:** Real code for messy sources, native Glance for clocks, lists and chips, zero backend. UC10 is its strength: HTML draws a chart or lays out an image with no extra machinery.
+- **What UC7–UC11 Expose:** There is no contract between the program and its card. A repaired program has no definition of "the same widget as before", so repair means regenerating and comparing by eye. Rehearsal needs a place to inject states, and there is none. Two render paths (Glance and WebView-to-bitmap) double the ways preview and home screen can disagree, and the rich card inherits the bitmap problems listed earlier.
+- **Verdict:** Give it a facts contract and take I/O out of the program, and it becomes Contender 1 with a web card. The web card is the part I would leave behind.
+
+---
+
+### Contender 3: "Standing Agent" — No Compile Step
+
+**The Bet:** *Models are cheap and capable enough that the prompt is the widget. On every refresh an agent with a fetch tool answers it again and fills a fixed card.*
+
+- **What Holds Up:** No authoring wait, the smallest app, and it shrugs off source drift because it re-reads the world each time. This is how scheduled tasks in consumer assistants work.
+- **Where It Breaks:** Class A cannot cost \$0 unless the agent caches its plan, which is compiling without the tests. A model decides OPEN or CLOSED on every tick, and alerts fire on its judgment (Goal 4). Web text and personal data pass through a model on every refresh. Five hundred rows go through a model daily. The comparable product in status-feeds' `decisions.md` checks once an hour at most and has no fixed rules for facts.
+- **Verdict:** The right engine for authoring and repair, the wrong one for run time.
+
+---
+
+### Contender 4: "Hosted Feeds, Thin Glass" — status-feeds as the Engine
+
+**The Bet:** *The handoff note's own answer: every data question becomes a small feed in the cloud, and the phone app only draws, plus the device readings a cloud cannot have.*
+
+- **What Holds Up:** It is the proven POC. Always on, no phone data spent on 12 sources, 48h history without gaps, and feeds any other screen can read.
+- **Where It Breaks:** It contradicts "phone only first", and it needs a deploy path the brief says users must never touch. UC4 and UC9 still need every on-device piece, so the phone app is not thin after all.
+- **Verdict:** Not the product, but the destination of the later lane. Contender 1's feed deliberately has the shape of a status-feeds Feed, so moving one is a change of placement.
+
+---
+
+### Head-to-Head Across UC1–UC11 and the Scope Decisions
+
+| Dimension | 1. Feeds & Glass | 2. Pocket Programs | 3. Standing Agent | 4. Hosted Feeds, Thin Glass |
+|---|---|---|---|---|
+| **Fits the Scope Decisions** | **Yes**: phone only, feeds movable later | Yes: phone only | Phone only, but pays a model on every tick | **No**: needs a backend on day 1 |
+| **UC1: Single value** | Recipe · **\$0 runtime** | Program · **\$0 runtime** | A model call per refresh, or a cached plan | \$0, through a service the phone does not need |
+| **UC2: I-80 card** | Reducers + Fact Rules, native card; phone data is the risk | Same logic; the card is a picture | A model decides OPEN or CLOSED each tick | **Best fit**: this is the POC |
+| **UC3: 500 rows** | Native list, token palette | Native list | 500 rows through a model daily | Fine |
+| **UC4: Clocks, device, ADB** | **Native throughout** | Native, by a second render path | Needs native glass regardless | Must stay on the phone anyway |
+| **UC5: Keyed sources (later)** | Secret bound to one host on the slip | `secretRef` in the bridge | Secrets beside an agent with tools | Must stay on the phone anyway |
+| **UC6: Mashup + alerts** | Per-feed cadence, \$0 predicates, Doze-bounded | Same | Alerts on a model's judgment | **Best alerts** |
+| **UC7: Repair** | **Strong**: the facts schema defines "same widget" | Regenerate and compare by eye | Adapts silently; drift and repair look alike | Strong, server-side |
+| **UC8: Rehearsal + evidence** | **Built in**: swap the fact set | Needs a facts seam first | No fixed rules to rehearse | Sample replay exists in the POC |
+| **UC9: Personal context** | Device feeds with privacy marks | Bridge sensors; marks to add | Personal data through a model each tick | Device data cannot live on a server |
+| **UC10: Charts + images** | History ring, drawn regions | **Easiest**: HTML draws anything | A glass question, not an agent one | Needs the phone pipeline too |
+| **UC11: Honest no** | **Structural**: the gate | Possible with a gate | Agents improvise before they refuse | Structural |
+| **Build and upkeep** | One renderer, one sandbox, one agent loop | Two renderers, a sandbox with an I/O bridge | Smallest app, largest bill | Two codebases |
+
+---
+
+### The Recommended Bet, and the First Three Proofs
+
+Build Contender 1, and take from the others what each got right. From Pocket Programs: real code where selectors run out. From the Standing Agent: the agent itself, kept to authoring and repair. From Hosted Feeds: the feed shape, so that a later move to the cloud is a change of placement.
+
+That last point is how the door stays open. A feed is a manifest, pure reducers and one small state document. A generic runner in the Operator's cloud (the POC's skeleton without its feed-specific code) can run any public feed unchanged and serve its facts at an address. The phone then makes one small GET in place of twelve fetches, and the glass does not change. No push service is needed to start.
+
+Three proofs, in this order, each small enough to throw away:
+
+1. **Glass, with no AI.** Hand-write three widgets as data: the UC4 strip (clock with seconds, rotated day, battery, VPN, exit IP, ADB chip), the UC1 value and a 500-row list. *It passes when* preview and launcher match, each chip taps separately, the age stays true with the process frozen, and 500 rows scroll. If one RemoteViews update cannot carry 500 rows, the list uses the lazy adapter service.
+2. **Compile, recipes only.** The agent, the gate and the slip for UC1, UC3, UC4, UC9 (weather where I am) and UC10 (a sparkline), with UC11 refusals. *It passes when* those widgets make zero model calls at run time by construction, and "all S&P 500 quotes, free, no key" gets a true answer.
+3. **I-80, the hard one.** Give the agent the UC2 prompt and the saved December 28 payloads. The POC's facts for that day are the answer key, and its tests already exist. Then run the result on the phone through a storm week with per-source cadence. *Measure* data per day, battery, overnight alert delay, and what authoring cost in time and tokens. This is the phone-only proof the Operator asked for. If the phone cannot carry it, the cloud lane moves up. If the agent cannot reach the answer key unaided, I-80 ships as a hand-finished built-in feed and the agent keeps to recipes, which is the handoff note's own advice: let two or three real feeds show what repeats.
+
+Size target: one Android app module and one plain-Kotlin core that tests on the JVM. Keep Signalboard's one-way flow as a habit (sources, then facts, then glass, with actions at the side). Drop the 18 modules and the build-time tripwires.
+
+---
+
+### Salvage, in Addition to the Table Above
+
+| Repo | **Also Keep** | **Also Retire** |
+|---|---|---|
+| **`signalboard`** | The rotated-strip geometry (XML rotation plus swapped cell bounds). The control sequence and Availability-with-reason from the control-buttons spec. The cooldown and circuit breaker. The preview-equals-render invariant. Real assets in tests, which becomes samples inside every widget. The eight source guides, as hints for the compiler. The platform fake for JVM tests. Boot, restore and widget-ID migration handling. | `slot0`–`slot9` and prefix mapping. Class-count caps. Plaintext header secrets. |
+| **`status-feeds`** | The saved payloads and tests, as the acceptance suite for proof 3. The glossary's vocabulary (Feed, Source, Fact Rules, Keep Time, Stale Limit, State Change, Outlook, Plain Text). The `problemWith` validator pattern. C-006, open sources only. "No fixed numbers of our own": every time, count and limit is a setting with a default. Per-source `ok` and `as_of`. `POC_STOP_AFTER`, as an end date a widget can carry. The lesson that switching providers must bypass the previous provider's cooldown. | Polling every source on every tick. Staleness worked out only at read time. |
