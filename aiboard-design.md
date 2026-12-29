@@ -869,3 +869,49 @@ Build **Anthropic's "Feeds & Glass" core** (Facts seam, selector recipes first w
    - **A (Recommended — keeps Day 1 lean until the cloud lane handles 24/7 monitoring):** *Battery-polite polling by default.* Accept delayed overnight alerts (showing "last checked" honestly). Gains normal battery, no persistent icon, and a cleaner Play Store path. Costs late overnight alerts.
    - **B:** *Per-widget "Urgent Monitor" keep-alive mode* to fight Freecess. Gains timely 2 AM alerts without a server. Costs extra battery/data and a persistent notification.
    - *Changes:* Whether Day 1 builds a foreground-service wake tier alongside standard background jobs.
+
+## Anthropic — Claude Fable 5.2
+
+*Written before reading the reviews above. OpenAI's three replay findings hold (`index.js:120`, `index.js:158`, `prompt.js:49`).*
+
+### Peer review
+
+**Google Gemini.** *Adopt:* one portable artifact, with model calls made impossible for Class 0 and A. *Weakness:* the rich card is a web page saved as a picture. Nothing inside it can be tapped separately, it ignores the phone's font size and screen reader, and a hidden browser must redraw it in the background, which Samsung freezes.
+
+**OpenAI GPT-6.** *Adopt:* its three replay fixes: a failed read is not an empty list, the stored answer is keyed by exactly what the model saw, and code states direction and status while the model only orders true statements. *Weakness:* no generated code at all. The prototype needed 1,048 lines of hand-written parsers, so "bounded operations" grow into a private language or refuse sources. The Operator gets more honest no's, or app releases for new widgets.
+
+**Proton Lumo.** *Adopt:* tests that stay with the widget and re-run after every repair and upgrade, time passed in as an argument, and the three model tiers. *Weakness:* every widget owes a full corpus and six rehearsed faces, the green USDSEK number included, so simple widgets cost more time and money. The parser's author also writes its tests, so both can share one misunderstanding.
+
+### Verdict
+
+Build Lumo's Dossier & Wire, which keeps my skeleton and fixes its weak points. One change: size the tests to the widget, light for Class 0 and A, full for Class B.
+
+My proposal was weakest where I trusted the prototype. I called "validator after" the seam that makes a cheap model safe and kept `problemWith`, which accepts a headline with the directions swapped. I let the change gate be an authored rule. The prototype's keys omit snowfall, so a stale sentence survives. I stored data per feed, so a second widget fetches twice. OpenAI's replays changed my mind.
+
+**Cheapest overturning experiment:** a desk test. Give an authoring agent the UC2 prompt and the 14 saved payloads, answers held back, once limited to bounded operations and once allowed pure reducers. If bounded operations reach the prototype's facts and pass OpenAI's three failure cases, drop generated code and build OpenAI's B. If neither gets there in three tries, I-80 ships hand-finished and Lumo's catalogue becomes the plan.
+
+### Questions for the Operator
+
+**1. One I-80, or one per widget?** *You have the I-80 card (UC2), then add the strip (UC6), which also shows I-80 and alerts on CLOSED. Months later Caltrans changes its feed (UC7).*
+
+- **A. One I-80, shown in both.** They never disagree, one repair fixes both, one closure sends one notification. Cost: changing how I-80 is read changes it everywhere, and the Board lists I-80 beside the widgets.
+- **B. Each widget carries its own.** Changing or deleting one never touches another. Cost: two repairs, two notifications, and the card can say CHAINS while the strip says OPEN.
+- **C. Ask me each time.**
+
+*I recommend A,* with a separate copy on request: two faces disagreeing about a road is the worst outcome. *It changes* whether the saved thing is a self-contained widget or a feed widgets subscribe to, and what delete, repair and "run in my cloud" act on.
+
+**2. Where may a model's own words appear on a safety card?** *Eastbound is CLOSED, westbound OPEN.*
+
+- **A.** Code writes every line that states the road's status now. The model writes only "past 48h" and "expected". Cost: plainer top lines.
+- **B.** The model writes everything and a checker rejects bad text. Best prose; no checker catches every wrong sentence.
+- **C.** No model text on such cards. Cheapest; loses the summary.
+
+*I recommend A:* a wrong direction becomes impossible, not unlikely. *It changes* whether the model step has a "choose, don't write" mode.
+
+**3. How late may a CLOSED alert be?** *I-80 closes at 02:10; the phone is asleep.*
+
+- **A. About 15 minutes, always.** Cost: a permanent "watching" notification and more battery, every day.
+- **B. When the phone next wakes,** perhaps an hour or more, with "last checked 02:05" on the card. Signalboard settled for this, and the prototype checks only hourly overnight.
+- **C. On time only while a storm warning is active,** relaxed otherwise.
+
+*I recommend C:* the cost falls on the few days it matters. *It changes* whether the app has a watch mode, what passes the phone-only proof, and how soon the cloud lane is needed.
