@@ -557,3 +557,76 @@ Size target: one Android app module and one plain-Kotlin core that tests on the 
 |---|---|---|
 | **`signalboard`** | The rotated-strip geometry (XML rotation plus swapped cell bounds). The control sequence and Availability-with-reason from the control-buttons spec. The cooldown and circuit breaker. The preview-equals-render invariant. Real assets in tests, which becomes samples inside every widget. The eight source guides, as hints for the compiler. The platform fake for JVM tests. Boot, restore and widget-ID migration handling. | `slot0`–`slot9` and prefix mapping. Class-count caps. Plaintext header secrets. |
 | **`status-feeds`** | The saved payloads and tests, as the acceptance suite for proof 3. The glossary's vocabulary (Feed, Source, Fact Rules, Keep Time, Stale Limit, State Change, Outlook, Plain Text). The `problemWith` validator pattern. C-006, open sources only. "No fixed numbers of our own": every time, count and limit is a setting with a default. Per-source `ok` and `as_of`. `POC_STOP_AFTER`, as an end date a widget can carry. The lesson that switching providers must bypass the previous provider's cooldown. | Polling every source on every tick. Staleness worked out only at read time. |
+
+---
+
+## Design Recommendations by Model: OpenAI GPT-6 (Codex)
+
+**I recommend B. Store observations once on the phone and let each saved query decide what they mean.** The green USDSEK number, the 10.50 alert and the 30-day sparkline can all use one USD response. Signalboard's `SubscriptionManager` already lets widgets share readings. Its `fx_rates.py` fetches three currency bases even for a widget that needs just one. Share the smallest useful read that each query independently has permission to make.
+
+**A new event and a new model input are different things.** Pin one query twice and observe `OPEN → CHAINS → OPEN → CHAINS`. The Operator should get **two alerts**, one per crossing, at zero AI cost. An optional summary that sees only the status word has just two distinct inputs across all four readings and both pins. A summary that also sees 48 hours of history has a reason to change again.
+
+### Three tests from the I-80 prototype
+
+The scope audit found no need to add to UC1–UC11. I replayed the December 28 samples offline in `status-feeds/poc/i80-donner` with simulated failures and a mock model, then tested the validator with reversed directions. These are acceptance tests for UC2, UC6 and UC8.
+
+| Experiment | Observed result | Design consequence |
+|---|---|---|
+| Fail one NWS alerts read, then restore the identical response. | `src/index.js` passed an empty list to `src/history.js`. Two warnings “ended” and both were “issued” again. | Distinguish a successful empty list from an unavailable source. Keep the verified baseline across the gap. No weather transitions occurred. |
+| Halve only the gridpoint snowfall values. | The four-day total fell from 72.4 to 36.1 inches. The cached sentence still said 72.4. Neither change key covered the total. | Derive the cache key from the actual model input. Withdraw incompatible text immediately, even during cooldown. |
+| Supply eastbound CLOSED and westbound OPEN, then reverse them in the prose. | `problemWith` in `src/prompt.js` accepted the reversal. | Code binds direction, status and quantities together. For safety claims the model may rank verified statements by ID. The app renders the words. |
+
+### Three phone-first designs
+
+All three use the same two surfaces. Settings holds BYOK provider order and budgets. The Board tests a named source first, shows the live preview and proposes a plan. *“I'll check signs every 15 minutes during storms and weather hourly. Only a changed forecast goes to a model.”* The user can redirect it in plain words. Explain failed probes and let the user choose substitutions. Ask only about cost, privacy or meaning. **Add to Home Screen** freezes the plan.
+
+The phone controls every read, permission, action, notification and model call. Even during discovery and repair, untrusted content cannot grant a tool, add a destination or authorize a chained request. The designs differ in what the phone saves and executes.
+
+**A. A program per query.** The model writes a sandboxed function that turns supplied responses and prior state into the next snapshot, alongside a native layout and alert rules. The host owns I/O and enforces time and memory limits. This is the shortest route to custom Donner logic. Each program rolls back independently. Proving which inputs influence the result is hard, and separate programs can interpret the same sign differently.
+
+**B. Saved queries over shared observations.** The model selects bounded operations for parsing, filtering, conversion, grouping, joins, comparisons and time windows. The phone validates the plan, stores observations locally and recomputes only dependent results. Each view, alert and optional model step declares its inputs. The app runs no generated code or raw model-written SQL. The risk is building a programming language one odd source at a time.
+
+**C. An event log with replay.** The model defines how each observation, failure or expiry changes the widget. The phone appends events to a bounded local log and advances affected cards from saved snapshots. It can replay yesterday under a proposed repair with external effects disabled. This gives the strongest historical evidence. Ordering late events, deleting personal history and migrating old records cost the most to maintain.
+
+### Trade-offs across the approved scope
+
+| Test | A · Program per query | B · Saved queries | C · Event log |
+|---|---|---|---|
+| UC1 · Green, bold 8sp USDSEK | Tiny function, excess machinery | One field and style | Latest event, excess storage |
+| UC2 · Donner | Easiest custom parsing | Explicit authority by direction, hardest parser test | Best timeline, harder to combine late sources |
+| UC3 · 500 quotes | Replace daily snapshot | One bulk read, paged native list | Batch daily changes, compact old rows |
+| UC4 · Clock, VPN, IP, ADB | Native shell around program | Native clocks and actions bind directly | Same shell, keep clock ticks out of log |
+| UC5 · Private sources, later | Isolate each program | Partition reads by grant and account | Also purge events and snapshots |
+| UC6 · Mixed cadences, alerts | Per-program state, repeated work | One due read, independent predicates | Natural crossings, must suppress replay alerts |
+| UC7 · Repair | Replace one program | Test a replacement against every dependent query | Replay both versions, migrate state |
+| UC8 · Evidence | Requires explicit trace output | Trace each field to its source and rule | Reconstruct any retained sequence |
+| UC9 · Personal context | Simple per-query isolation | Enforce consent through joins | Retention is the main privacy cost |
+| UC10 · History and images | Separate history per program | Bounded series and shared image cache | History built in, keep image bytes outside log |
+| UC11 · Honest no | Hardest to verify all branches | Reject unsupported plans before pinning | Must also test invalid transitions |
+| Later, opt-in public cloud | Move the sandbox and program | Swap public reads for one facts GET | Reconcile local and remote event order |
+
+### How B works on the phone
+
+Ship one sideloaded app with a Kotlin query engine testable off-device. Keep privileged controls optional so a later store build can use the same plans with settings links. New queries use the installed operations. New retrieval methods or device readings need a release.
+
+**Schedule readings, track alerts by saved query and render each pin at its own size.** Day one covers read-only web requests with approved chains, device readings and still images. Combine due requests only when parameters, network context and grants match. A VPN change invalidates the cached exit IP. A battery event redraws the strip without polling FX. Respect tap-to-refresh cooldowns, batch background work and resume from saved state after reboot. Doze and Freecess can delay detection, so notify immediately on observation and show the last check.
+
+**Keep three times.** In the sample the signs last changed on December 27, carried a December 28 observation time of 13:55 PT and were checked at 13:57. Keep Time preserves evidence during outages without extending freshness. Current signs can establish OPEN, conflicting closure evidence gives CHECK and absent evidence gives UNKNOWN. Recompute freshness on every read. Store each transition, its supporting observations and any pending alert together. Deduplicate by rule and crossing across restarts and pins.
+
+**Pay once per distinct input.** Class 0, Class A and alert predicates have no runtime model access. For Class B, freeze the prompt, output shape and check. Key the stored answer by that step version, privacy grant and exact normalized input. Omit poll times, styling and unrelated facts from both request and key. Reuse checked answers when inputs recur. A late answer can appear only if its input still matches and is fresh.
+
+Atomically reserve the estimated maximum cost once per input against daily and monthly caps before dispatch. Prefer included credits, then permitted metered providers, using OpenAI-compatible or Anthropic requests. Fail over on a known uncharged refusal. On uncertain billing, invalid output, lost connectivity or exhausted budget, show deterministic text. A scheduled poll never retries a possibly paid call.
+
+**Enforce consent throughout.** Use synthetic personal examples for authoring and repair. Explain device permissions as needed. Sending even rounded location to a weather host needs separate approval. Derived facts inherit restrictions. No personal value reaches a model without per-widget consent. Secrets never do. Decline keyed reads until the vault ships, then inject Keystore-protected credentials only at the approved destination. A later move to the Operator's cloud requires per-widget opt-in. Device data, controls, private joins and phone-origin IP stay local.
+
+**Preview the same `RemoteViews` sent to the launcher.** On the slate 4×2 card pair **OPEN · Dec 28, 13:55 PT** with a visible freshness deadline, so even a frozen card reads as a dated observation. Give Now, Past 48h and Expected one line each. On the 4×3 align snow and gusts beside labeled risk pills for each day. Drop secondary prose before direction, time or warning. Tap through to source, time, deciding rule and writer.
+
+Keep four native `TextClock` faces, Signalboard's swapped bounds for the 270° strip and distinct tap targets. ADB opens Developer Options by default. Verify privileges before a direct change and read back the result. Give the daily stock list a model-chosen type scale and palette with checked contrast. Draw sparklines with gaps for missing observations and downscale webcam frames labeled by capture time or, if unknown, fetch time.
+
+### What would change my recommendation
+
+Test B's hardest assumption first. Give the authoring model the Donner prompt, saved payloads and bounded operations. Hold back the answers. Require it to handle CHP XML, truck-only signs, conflicting closures and the three tests above without special I-80 operations. If the operation list keeps growing, use A's isolated functions for extraction and keep B's rules and display. Choose C if bounded evidence cannot explain past decisions.
+
+Use the same tests for one-tap repair when deterministic shape or timestamp checks flag drift on the card. Charge the authoring budget, replay saved and fresh samples, rehearse CLOSED and recovery without sending alerts, show the differences and require approval before switching. Keep rollback and require fresh consent for broader access. If verification fails, explain why and offer a working alternative, such as a verified subset when a free keyless 500-stock feed is unavailable.
+
+Before building any backend, pin both Donner cards and the mixed strip on the Operator's phone. Count duplicate reads, model calls and alerts. Measure daily bytes, battery use and overnight detection delay. A second pin of the same query should add **zero** network calls, model calls or notifications.
