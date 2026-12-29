@@ -630,3 +630,142 @@ Test B's hardest assumption first. Give the authoring model the Donner prompt, s
 Use the same tests for one-tap repair when deterministic shape or timestamp checks flag drift on the card. Charge the authoring budget, replay saved and fresh samples, rehearse CLOSED and recovery without sending alerts, show the differences and require approval before switching. Keep rollback and require fresh consent for broader access. If verification fails, explain why and offer a working alternative, such as a verified subset when a free keyless 500-stock feed is unavailable.
 
 Before building any backend, pin both Donner cards and the mixed strip on the Operator's phone. Count duplicate reads, model calls and alerts. Measure daily bytes, battery use and overnight detection delay. A second pin of the same query should add **zero** network calls, model calls or notifications.
+
+---
+
+## Design Recommendations by Model: Proton Lumo
+
+*Written December 29, 2026, after reading Sections 1–3, the three recommendation sections above, and the three repositories. Judged against UC1–UC11 and the Scope Decisions.*
+
+### Step 1 — Gap audit: nothing new to add
+
+I looked for omissions and found none that survive the Scope Decisions. Weighed and set aside: sharing or importing widgets between people, and actions on systems outside the phone (both excluded); accounts, sync and a widget store (one Operator, sideloaded, revisit when the vault and sharing exist). Two small things belong in the design without a use case of their own, and I carry both into the gate below: **legibility under the launcher's font scale and TalkBack**, and **backup of one widget's whole definition as a single file containing no secrets**, so replacing the phone is not a rebuild.
+
+### Where the three sections leave a real choice
+
+Agreement is easy to summarise and I will not re-argue it: phone only; native views, not a bitmap; a facts seam; no I/O inside generated code; the host enforces consent and budget; taps are native and per element; the cloud lane is a change of placement rather than a product.
+
+Three genuine disagreements remain:
+
+| Question | Gemini | Anthropic | OpenAI | Lumo |
+|---|---|---|---|---|
+| What the model produces at authoring | JavaScript and HTML bundle | recipes, pure reducers when selectors fail | bounded query operations, no code and no SQL | a **dossier**: recipes first, then a pure reducer, both kept with a test corpus |
+| Where data lives | per widget, inside the artifact | per feed facts | shared observations | shared **observations**, with per-feed **facts** derived from them |
+| Who writes safety-critical words | model prose, validated after | model prose, `problemWith` after | model ranks verified statements by ID, the app renders the words | **three tiers**: choose, write, read — and only rules or "choose" may gate |
+
+My own bet, in one sentence: **a widget is a subscriber to a feed, a feed is a dossier that carries its own tests, and time is an argument to every pure part — so preview, home screen, rehearsal, repair and the later move to a cloud are the same evaluation called with different arguments.**
+
+### Contender 1: "Dossier & Wire" — a subscription to a tested feed *(recommended)*
+
+**The Bet:** *The durable thing is not the prompt, the program or the recipe. It is the dossier: the request, the slip, the reads, the reducers, the fact schema, the rules, the frozen model step, the glass, and the tests that prove all of it. Nothing may be pinned without its corpus, and every change re-runs the corpus.*
+
+```text
+  PROMPT ──► KITCHEN  (the authoring agent; runs only to author or to repair)
+               tools: probe · run · render · ask
+               gate : corpus passes · slip signed · model step gated · honest faces rehearsed
+                                     │ writes one DOSSIER
+  FEED (the dossier) ────────────────────────────────────────────────────────────────
+     slip      hosts · device readings · permissions · actions · what a model may see
+     reads     request identity: method · url+params · body digest · cadence · keep
+     reduce    selectors, else a pure reducer (bytes, params, now, prev) → observations
+     facts     typed value · as_of · source · by(rule|model) · privacy mark
+     rules     derived facts · alerts · change gate · cadence rules — all over facts
+     model     frozen steps, tiered 1–3; answer keyed by (version, grant, input)
+     glass     view tree of installed primitives, bound to facts
+     corpus    samples · cases · rehearsal states · alert expectations · golden layouts
+  ────────────────────────────────────────────────────────────────────────────────────
+                                             │
+                                             ▼
+  WIRE  (the phone; the pure core has no I/O and no wall clock of its own)
+    scheduler → read cache → fetch → reduce → observations → facts → rules → document
+                                                                   │
+                                   ┌───────────────────────────────┼──────────────┐
+                                   ▼                               ▼              ▼
+                              GLASS pin 1                    GLASS pin 2   notifications
+                              (a subscriber)                 (a subscriber)  (predicates on transitions)
+```
+
+**How it works.**
+
+- **The Wire is a read cache plus a clock.** Every read has a *request identity*: method, URL with parameters, body digest, the grant it uses, and a network-context digest (for an exit-IP read that includes VPN state). Two widgets needing the same currency response, a second pin of the same widget, and a sparkline needing the same series all collapse into one cached observation and one scheduled fetch. OpenAI's point is thereby structural: a second pin adds no call because it adds no request identity.
+- **Observations keep status-feeds' three times.** `asked_at`, `good_at`, `data_time`, `answered` and `problem` from the entity model survive verbatim. A `304` from a conditional request moves `asked_at` and leaves `data_time` alone — the honest answer to "is this old?". Keep Time belongs to the observation; freshness is worked out on read and never stored.
+- **Facts are the only thing glass, rules, alerts, the change gate, narration, history and the evidence view may read.** A feed publishes one typed document. A reducer never sees a URL, a header, a secret or the network: it gets bytes, parameters, the clock and its previous output. Selector-only recipes are the default; a reducer is what the Kitchen writes when selectors cannot do the job, and it is the only generated code in the system.
+- **Time is an argument.** `reduce`, `admit`, `evaluate` and `glass` take `now`. The corollary matters more than the rule: rehearsal is the same glass with a swapped fact set at a chosen clock; *"will the chains alert fire at 03:00?"* is the same predicate evaluated at 03:00; the flip to the stale look is a wake at the stale deadline that re-evaluates glass without fetching anything. If the process never runs again, the launcher still shows a card whose age is the data's, not the app's.
+- **The pure core has no wall clock.** One lint rule replaces the tripwire apparatus: no time, no network, no storage in the core except through arguments. Every part is testable on the JVM with a fixed clock — which is what makes a corpus possible at all.
+- **The corpus is kept, not discarded.** The gate at authoring is the corpus's first flight. Every repair, rule edit, app upgrade and platform change re-runs it. A widget with a failing case cannot be pinned; a repair that changes a fact for an unchanged sample is shown to the user as a diff before it is accepted.
+- **The model step has three tiers.** *Tier 1 — choose*: code produces a closed list of verified statements (a direction and a status, a risk band, a sign); the model picks and orders IDs; the app renders the words. *Tier 2 — write*: the model writes short soft text into a fixed shape; the validator checks length, numbers against facts, and direction binding. *Tier 3 — read*: the model turns a prose source (a forecast discussion, a posted notice) into facts marked **model-read**. The rule: a fact that decides the status word or can trigger an alert must come from rules, or from Tier 1 over rule-made input. Tier 3 may be shown and may never gate. That is OpenAI's "the app renders the words" generalised, and it is what makes a cheap model safe on a safety-critical card.
+- **The six honest faces.** Every widget must be able to draw, and rehearse, six conditions: fresh; stale deadline passed; source failing with Keep Time carrying; source drifted; budget exhausted; permission revoked. The gate refuses a widget whose corpus has no case for each. This turns UC7, UC8 and UC11 into something an authoring run can actually check.
+- **Glass.** About fourteen installed primitives — text, value, badge, pill, row, column, divider, list, clock, age, rotated strip, chip, image, sparkline — each at RemoteViews level. The layout check is a gate item: measured at the smallest and largest cell, at font scale 1.0 and 2.0, contrast against the chosen tokens, 48 dp touch targets, a content description on every tap, RTL mirroring for the rotated strip. Preview is rendered through an in-app `AppWidgetHost` against the real provider, so the preview is not a drawing of the launcher — it is the launcher path.
+- **The slip.** One screen in plain words at Add time, as Anthropic described. I add one line: what the corpus will be re-checked against on repair, and which of those checks touch the network.
+
+**How it covers the use cases:** UC1 is one recipe and one value primitive, \$0 at run time. UC2 is reducers for the awkward sources, Fact Rules for the status word, Tier 1–2 narration with a validator, and a native card. UC3 is a daily bulk read into a native list with tokens chosen inside contrast limits. UC4 is `TextClock`, the rotated strip, device readings, phone-origin IP and an ADB chip that opens Developer Options, toggling only with the `adb` grant and reading back. UC5 is a secret bound to one host on the slip, never visible to a reducer. UC6 is three feeds on three cadences behind one glass, with \$0 predicates and a cooldown. UC7 is the corpus plus the diff. UC8 is the swapped fact set at a chosen clock. UC9 is device readings with the personal mark. UC10 is a bounded history ring, drawn regions, a shared image cache. UC11 is the gate with its four outcomes.
+
+**Trade-offs:**
+- The corpus is a real artifact and must be maintained; a thin case list makes a brittle widget, and the gate cannot measure whether the list is representative.
+- A pure reducer is still generated code. Samples and types bound the damage; they do not remove the chance of being wrong in a way nothing checks.
+- Two closed vocabularies (reads, primitives) mean requests needing a new one end at the gate. The gate has to say that gracefully or "honest no" reads as "unsupported".
+- Phone-bound Doze delays, as the sections above all found.
+
+### Contender 2: "Feed Host First" — the widget is somebody else's client
+
+**The Bet:** *Separate "what is true" from "how it looks" at the level of the product: AIBoard is a small feed host; a widget is just the first-party subscriber.*
+
+- **What it holds up:** one feed serves many widgets, a re-skin costs no new fetch, and the feed document is the export format, the PWA's input, the KWGT input and — later — the cloud's address. The status-feeds vocabulary (Reading, Notice, Data Time, Stale, Keep Time) becomes the literal API rather than a borrowed metaphor.
+- **Where it costs:** a single-widget prompt now produces two artifacts and two defaults; a loose coupling invites premature generality; and the "how it looks" half of a UC2 prompt is as much of the request as the data.
+- **Verdict:** the right shape for the Wire inside Contender 1, not a separate product.
+
+### Contender 3: "Catalogue & Copilot" — a fixed family of cards, a model that fills them in
+
+**The Bet:** *Do not compile widgets; ship ten widget families (value, status card, list, clock strip, chart, image, mashup, gauge, countdown, map-less locator), each with a parameter block and a tested pipeline template. The model chooses the family, fills the block, and writes the odd selector.*
+
+- **What it holds up:** ships in weeks; every widget a shape a designer has already made good; repairs become re-filling parameters; the honest no arrives early and cheaply.
+- **Where it breaks:** the promise "type anything" becomes "type anything one of ten things covers"; UC2's card is one family away from being bespoke; UC10's arbitrary chart dissolves into a few presets. The catalogue is the product, and the agent is a clerk.
+- **Verdict:** the fallback if the Kitchen cannot author a UC2-class feed unaided — and its instinct (a closed, tested vocabulary) is already in Contender 1.
+
+### Contender 4: "Fold Over the Log" — the only stored state is an append-only observation log
+
+**The Bet:** *Keep nothing but events: responses, failures, expiries, rule versions and clock readings, each with its request identity. Every fact, view, alert and history point is a fold over the log.*
+
+- **What it holds up:** evidence is perfect (UC8 is a query), repair is a new fold over yesterday (UC7), history and sparklines are free (UC10), alert deduplication is a marker entry (UC6). OpenAI's "saved queries over shared observations" lands here.
+- **Where it costs:** a fold per tick, log growth and compaction, clock-dependent facts forcing the clock to be an event, and privacy deletion becoming surgery on the log. You still need a compiled definition to fold *with*.
+- **Verdict:** the history and evidence layer of Contender 1; not a product on its own.
+
+### Head-to-head
+
+| | 1 · Dossier & Wire | 2 · Feed Host First | 3 · Catalogue & Copilot | 4 · Fold Over the Log |
+|---|---|---|---|---|
+| Fits the Scope Decisions | Yes | Yes | Yes | Yes, phone only |
+| UC1 value | Recipe, \$0 runtime | Same, via a feed | Best: a family exists | Same, as a fold |
+| UC2 I-80 card | Reducers + Fact Rules + Tier 1–2 | Same | One family away from bespoke | Same logic, better replay |
+| UC3 500 rows | Bulk read, native list | Same | A list family | Same, batch folds |
+| UC4 clocks, device, ADB | Native throughout | Same | Same | Same, clock ticks stay out of the log |
+| UC5 keyed sources, later | Secret on the slip, never in a reducer | Same | Same | Same, plus log excision |
+| UC6 mashup and alerts | Per-feed cadence, \$0 predicates | Same | Same | Natural crossings, needs replay guard |
+| UC7 repair | Corpus + diff | Same | Re-fill parameters | New fold, replay both |
+| UC8 rehearsal and evidence | Swapped facts at a chosen clock | Same | Weak: fixed states | Strongest |
+| UC9 personal context | Marks, consent through joins | Same | Same | Retention is the cost |
+| UC10 charts and images | History ring + image cache | Same | Presets only | History built in |
+| UC11 honest no | Structural: the gate | Structural | Structural, earliest | Must test invalid folds |
+| Build and upkeep | One renderer, one sandbox, one agent loop | Plus an API surface | Smallest by far | Plus log compaction |
+
+### The recommended bet, and the order to build it
+
+Build Contender 1; take the log from 4 for evidence and history, the feed-as-document from 2, and the closed-vocabulary discipline from 3. Three proofs, each small enough to throw away, each with its own pass condition:
+
+1. **Wire and glass, no AI.** Hand-write three dossiers: the UC4 strip (clock with seconds, rotated day, battery, VPN, exit IP, ADB chip), the UC1 value and a 500-row list. *Passes when* the `AppWidgetHost` preview and the home screen match; each chip taps separately; the age line stays true after the process is killed and the stale deadline passes; 500 rows scroll; a second pin adds no request identity.
+2. **Corpus and honest faces.** Hand-write I-80 from the December 28 payloads; run the POC's own tests as cases. *Passes when* the facts match the answer key on every saved sample; all six honest faces render; rehearsal draws CLOSED and the chains alert fires in a dry run without a notification reaching the shade.
+3. **The Kitchen.** Give the agent the prompt, the payloads, the primitives and the gate. *Measure* pass rate, minutes and tokens, and whether the corpus it wrote would catch a deliberately broken parser. *Decision rule:* three honest attempts without reaching the answer key means I-80 ships as a built-in feed and the Kitchen keeps to recipes — Contender 3's fallback, which is the handoff note's own advice.
+
+Size target as before: one Android app module and one plain-Kotlin core testing on the JVM. Signalboard's one-way flow survives as a habit — reads, then facts, then glass, actions at the side.
+
+### What I would keep from the repos, in addition to the tables above
+
+- **`status-feeds`**: the entity model's Reading fields as the observation shape (`asked_at`, `good_at`, `data_time`, `answered`, `problem`); the glossary's vocabulary unchanged; `problemWith` as the validator pattern; per-source `ok` and `as_of`; the saved payloads as the acceptance suite; "no fixed numbers of our own" for every limit; POC_STOP_AFTER as an end date a widget can carry; the lesson that switching providers must bypass the previous provider's cooldown; and a monthly-spend model that already distinguishes `IncludedCredits` from `Metered`.
+- **`signalboard`**: control_buttons_spec's rule that *snapshots are observations, never intentions*, its observe → write → settle → readback sequence, its Availability-with-reason answer, and its privilege tiers (USB debugging on `WRITE_SECURE_SETTINGS`, radios honest-no); the rotated-strip geometry with swapped cell bounds; preview-equals-render; cooldown and circuit breaker; boot, restore and widget-ID migration; real assets as tests; the platform fake for JVM tests.
+
+### What would change my recommendation
+
+- If the gate cannot be passed by the authoring agent after honest effort, fall back to Contender 3 with hand-finished feeds.
+- If the phone cannot carry the 12-source feed within a sensible daily data budget, move the Wire — not the glass — to the Operator's cloud; the dossier already has the shape to run there.
+- If the corpus keeps passing while widgets visibly regress, the cases are not representative: add case generation from the log (Contender 4) before distrusting the design.
+- If rehearsal cannot answer "why did it say that?" from the corpus alone, the log fold becomes required rather than optional.
