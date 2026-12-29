@@ -990,3 +990,36 @@ Four rulings follow (location rounding, retention, retry cap, and first-trial fe
 - **Append-only event log as primary store** *(OpenAI C / Lumo 4)*: Per-tick folds complicate expiry and turn personal-data revocation (UC9) into log surgery; current observations plus a bounded history ring suffice.
 - **Validator-policed LLM status prose** *(Anthropic original)*: Disproven by the swapped-direction replay.
 - **Standing runtime agents** *(breaks \$0 Class A and safety)* and **a 10-card catalogue as primary product** *(turns authoring into form-filling; fallback only)*.
+
+# Arbiter Verdict — Anthropic Claude Fable 5.2 — 2026-12-28
+
+## 1. Verdict
+
+Build **Proton Lumo's "Dossier & Wire"**: a feed is a tested dossier that turns shared observations into typed facts; widgets are native glass subscribed to it; the phone enforces the slip; a strong model works only at authoring and repair. The others lose as written. Gemini's Pocket Micro-Apps lets generated code fetch and draws the rich card as a picture; its provider's own review withdrew both. OpenAI's saved queries has no way out when a source defeats its menu. Anthropic's Feeds & Glass, my own earlier work, stored data per feed, trusted a checker that passes swapped directions, and let an authored rule decide when text is stale: wrong on all three. I agree with the first arbiter on the architecture; I differ on the "choose" mode, the gate and the risk.
+
+1. **Selectors now; the reducer stays open, because [RESULT 1] is absent.** The reduce step is one slot; selector recipes fill it on day one. The settling test: the authoring agent with the Donner prompt and the 14 payloads, answers withheld, scored against the prototype's facts plus OpenAI's three replay cases; first with a menu frozen before the run, then with reducers allowed. Menu passes: no generated code. Only reducers pass: ship the sandbox. Neither: the agent keeps to recipes and hard feeds are finished by hand.
+2. **One feed, several widgets.** Observations are shared by request identity, so a second widget adds no fetch. *Repair* acts on the feed: it shows facts before and after, names every widget affected and can be undone. *Delete* acts on the widget. An alert belongs to the widget that asked for it and fires once per crossing, however many widgets show the road. A feed no widget uses stops reading at once; how long its evidence stays is the Operator's retention decision. A separate copy is made only on request.
+3. **A model's words never state current status.** Code writes every line giving status, direction, quantity or time, from facts bound together. The model writes only "past 48h" and "expected", stored against exactly what it saw and withdrawn when that input changes. Only rules set the status word or fire an alert.
+4. **Corpus by class, and only for faces a widget can reach.** *Class 0:* nothing stored; the app measures fit and reads back any control. *Class A:* one real saved response per source; fresh, stale and unavailable; each alert firing once and silent once. *Class B:* a saved multi-source day; every reachable face; the three replay cases, where they apply, as standing cases; and expected facts that freeze on the Operator's approval, which every repair must reproduce where the source's format is unchanged. Contrast, touch size and screen-reader labels belong to the building blocks, proven once in the app.
+
+**[RESULT 2] is absent, so native legibility stays open.** The test: both cards hand-built as RemoteViews on the Operator's phone beside the HTML prototype, at default and largest font. It passes if each day's date, snowfall, gusts and pill read at a glance, untruncated.
+
+## 2. Changes of mind
+
+- **Google Gemini.** *Keep:* for Class 0 and A the model call does not exist. *Visible weakness:* the I-80 card is a picture, so "Age: 17m" stays on screen for hours once Samsung freezes the app.
+- **Anthropic Claude.** *Keep:* the slip, one approval screen the phone enforces. *Visible weakness:* its checker would pass a headline saying eastbound is open while eastbound is closed.
+- **OpenAI GPT-6/Codex.** *Keep:* shared observations, where a failed read is never an empty answer. *Visible weakness:* unless [RESULT 1] passes, "I can't do that" for sources a small function could read.
+- **Proton Lumo.** *Keep:* tests that stay with the feed and re-run at every repair. *Visible weakness:* as written, a green USDSEK number costs minutes and credits proving faces it can never show.
+
+## 3. The risk I accept
+
+Ruling 3 moves the model's chance to be wrong from run time to authoring time: a model still writes the rule that says OPEN. I assume a passing corpus means the rule is right, though the same agent wrote both the parser and its expected answers. A wrong rule states a wrong status with full confidence, every tick.
+
+*Smallest test:* take the feed the [RESULT 1] run produces, with its own corpus and without the prototype's tests. Plant faults one at a time (directions swapped, a truck-only sign read as chain control, an old timestamp accepted) and count how many the corpus catches. If any fault that changes the status word gets through, Class B needs a second, independent check before pinning.
+
+## 4. What I rejected
+
+- **A "choose" mode on day one** (Lumo; kept by the first arbiter). A fixed priority order for true statements must exist anyway for when the budget is gone, so the model adds a call and no safety.
+- **Model-read facts feeding any alert** (Anthropic's proposal). Ruling 3 makes it never.
+- **A watch mode or foreground service** (Gemini 3B, Anthropic 3A/3C). Measure the overnight delay first; until then the card says when it last checked and warns once when checking lapses.
+- **A web-rendered card as the automatic answer if [RESULT 2] fails.** First draw only the failing table as an in-app picture, the path charts already use.
