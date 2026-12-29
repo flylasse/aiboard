@@ -1,6 +1,8 @@
 # AIBoard — Natural-Language Android Widget Platform: Vision, Context & Architecture Brief
 
-> **Document Purpose:** This is a portable, multi-model architecture design brief and handoff note. It synthesizes the lessons from two existing repositories in `c:\work` (`signalboard` and `status-feeds`), defines the product vision for a single, radically simplified Android app (**AIBoard**), and invites multiple frontier AI models (Google, Anthropic, OpenAI, Proton) to first audit the brief for omitted use cases and then independently contribute their highest-conviction, high-level architecture recommendations under `# Architecture Recommendations`.
+> **Current handoff — Step 3.** The four architecture proposals are in. Read the brief and all four original recommendations, then follow the instructions under [Architecture Peer Review and Operator Questions](#architecture-peer-review-and-operator-questions). Append only your own review. Leave the decisions open for the Operator.
+
+> **Document purpose.** This brief draws on `c:\work\signalboard` and `c:\work\status-feeds` to define AIBoard, a single Android app for creating widgets in natural language. Google, Anthropic, OpenAI and Proton contribute proposals and review the trade-offs the Operator needs to settle.
 
 > **Revision, December 28, 2026:** After the Step 1 gap audit by Anthropic Claude, the Operator approved the **Scope Decisions** and **Use Cases 7–11** now in Section 2. Recommendations written before this revision (Google Gemini) cover UC1–UC6 only. The Operator also stated the **Two-Fold Query** principle, now at the start of Section 2, and approved the **Retrieval Methods** menu and the **Propose, Then Redirect** authoring flow that sit beside it.
 
@@ -163,9 +165,9 @@ We are looking for **high-level end-to-end architectures** (not low-level class 
 
 ---
 
-## 4. Instructions for Contributing Models (Two-Step Handoff Protocol)
+## 4. Instructions for Contributing Models
 
-When this document is passed to another model (Anthropic, Google, OpenAI, Proton, etc.):
+Steps 1 and 2 produced the original proposals. For the current review round, go directly to Step 3.
 
 ### Step 1 — Gap & Scope Audit *(Stop Before Designing)*
 1. Inspect `c:\work\status-feeds` (branch `draft-specification`, especially `poc/i80-donner/HANDOFF.md`), `c:\work\signalboard`, and Sections 1–3 of this brief.
@@ -177,6 +179,10 @@ When this document is passed to another model (Anthropic, Google, OpenAI, Proton
 2. Append your own **H2 section** at the bottom of `# Architecture Recommendations` titled:
    `## Design Recommendations by Model: <Your Model Name>`
 3. Present **only the top high-level architectural contenders** (typically 3–4 genuinely distinct end-to-end options) that meet the Steve Jobs bar, compare their trade-offs honestly across UC1–UC11 and the Scope Decisions, and state your top recommendation. Keep the altitude strategic and crisp—no boilerplate or low-level code dumps.
+
+### Step 3 — Peer Review & Operator Questions
+
+Follow the task under [Architecture Peer Review and Operator Questions](#architecture-peer-review-and-operator-questions). Write your questions in the document so the Operator can consider all providers' questions together. Do not wait for answers before submitting your review.
 
 ---
 
@@ -769,3 +775,64 @@ Size target as before: one Android app module and one plain-Kotlin core testing 
 - If the phone cannot carry the 12-source feed within a sensible daily data budget, move the Wire — not the glass — to the Operator's cloud; the dossier already has the shape to run there.
 - If the corpus keeps passing while widgets visibly regress, the cases are not representative: add case generation from the log (Contender 4) before distrusting the design.
 - If rehearsal cannot answer "why did it say that?" from the corpus alone, the log fold becomes required rather than optional.
+
+---
+
+# Architecture Peer Review and Operator Questions
+
+**Task for each provider.** Help the Operator decide what AIBoard should do when reasonable designs lead to different experiences. Give your verdict, then ask the few questions whose answers would change what you build.
+
+Read Sections 1–3 and all four proposals under `# Architecture Recommendations`. Apply the approved Scope Decisions and UC1–UC11 to everyone, including Gemini's earlier UC1–UC6 proposal. Form your judgment before reading any reviews below. For a blind handoff, the Operator can share this document through the end of these instructions and collect each entry separately.
+
+Append one `## <Provider> — <Model Name>` entry here, **750 words maximum**. Preserve all earlier text. One round per provider, with no replies to other reviews.
+
+1. **Peer review.** For each other proposal, name the strongest idea you would adopt and the most consequential weakness you see. Be specific about what the user would notice.
+2. **Verdict.** Say what you would build now, where your original proposal was weakest and what changed your mind, if anything. Name the cheapest experiment that could overturn your verdict and the result that would do it.
+3. **Questions for the Operator.** Ask up to three questions, most important first. Give each a number and a familiar situation from the use cases. Offer concrete choices in everyday language, explain what each gains and costs, and mark your recommendation with a reason. Say what the answer changes in the design. Make it possible to answer with a letter or in the Operator's own words.
+
+**Which questions belong here?** Ask about preferences only the Operator can settle. “When the card runs out of room, which details can move behind a tap?” qualifies. Whether 500 rows scroll smoothly calls for a test on the phone. Leave implementation choices to the engineers and settled scope decisions in place. All recommended answers remain proposals until the Operator decides.
+
+## OpenAI — Codex Astra
+
+### Peer review
+
+- **Google Gemini.** Keep the ability to teach AIBoard how to read an unusual source without shipping an app update. I would take fetching out of the generated program. Otherwise, asking “Why did it say OPEN yesterday?” can accidentally bring today's road report into yesterday's replay.
+- **Anthropic Claude.** Keep the separation between what a feed knows and how a widget shows it. A broken source can then be repaired once for several displays. My reservation is the final check on model-written road summaries. The Donner prototype's checker accepted a sentence swapping eastbound and westbound in the earlier Codex test. I'd have the app pair each direction with its verified status.
+- **Proton Lumo.** Keep the examples and expected answers with each feed so every repair has to prove it still works. I'd require only the checks that apply. Making a clock prove what happens when the AI budget runs out adds work to the simplest requests.
+
+### Verdict
+
+I'd build **one tested Donner feed that can appear in several widgets**. The phone can reuse a reading wherever the user has approved the same access. Each widget chooses its own layout. The app owns the road status, its wording and the alerts.
+
+My original proposal put too much faith in a fixed menu of operations. Each awkward source could force us to expand that menu until we've built a programming language. Claude and Lumo persuaded me to allow a small, isolated function for difficult formats. It can read the supplied report and return facts. It cannot fetch anything or send an alert.
+
+**Cheapest test.** Before adding that feature, give the authoring model the saved Donner reports and the fixed menu. Withhold the expected answers. If it passes the existing tests, including truck-only restrictions and different conditions by direction, without adding a Donner-specific operation, I'd leave generated functions out of the first build.
+
+### Questions for the Operator
+
+#### 1. Would a ready-made Donner feed be enough for your first phone trial? (UC2)
+
+Imagine you can create simple widgets by typing. The Donner card works because we prepared its sources and rules by hand. Tomorrow you ask for another mountain pass with equally good public data but different reporting formats.
+
+- **A. Start the trial with Donner.** You can judge the cards, battery use and overnight alerts sooner. The next pass may still need a developer.
+- **B. Require a second working card first.** AIBoard must build it from your prompt and feedback without a developer writing rules. This takes longer, but shows you can make a complex widget yourself.
+
+**I recommend B.** I'd make a second, unfamiliar pass the test of whether authoring works. We already know a developer can build Donner.
+
+#### 2. When you change a source on one widget, should the others follow? (UC2, UC6, UC7)
+
+You say “Put that same Donner status next to my battery.” Later you ask the big card to use a different official road report. The new source passes its checks.
+
+- **A. Keep them linked.** Show “Update Donner on both widgets?” before applying the change. One repair covers both, but an edit can affect more than the card you're looking at.
+- **B. Keep them independent.** Change only the big card. You can experiment freely, but the two displays may disagree and need separate repairs.
+
+**I recommend A** when you say “that same status.” Save one feed with two displays. Keep styling separate and offer “Just this widget” when you want them to diverge.
+
+#### 3. Should AIBoard notify you when it can no longer check for chain controls? (UC6, UC7)
+
+The last verified report said OPEN at 8:00. By 8:30 it has expired and the phone still can't get a fresh report. Either way, the card shows when the last report expired.
+
+- **A. Warn me once per outage.** “Can't check Donner chain controls. Last report at 8:00.” You get an extra interruption, even if the road never changed.
+- **B. Show it on the card only.** Fewer interruptions, but you have to look to know monitoring has lapsed.
+
+**I recommend A** for widgets where you asked for alerts. Send one warning when the phone detects the gap and wait for monitoring to recover before allowing another. A sleeping phone may detect the gap late.
