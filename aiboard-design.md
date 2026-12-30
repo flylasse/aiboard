@@ -6,6 +6,8 @@
 
 > **Revision, December 28, 2026:** After the Step 1 gap audit by Anthropic Claude, the Operator approved the **Scope Decisions** and **Use Cases 7–11** now in Section 2. Recommendations written before this revision (Google Gemini) cover UC1–UC6 only. The Operator also stated the **Two-Fold Query** principle, now at the start of Section 2, and approved the **Retrieval Methods** menu and the **Propose, Then Redirect** authoring flow that sit beside it.
 
+> **Revision, December 30, 2026:** Following both Arbiter Verdicts and the December 29 Library-first ruling, the Operator clarified how AIBoard positions alongside frontier AI assistants (Skills/MCP), ensured platform-neutral Dossier & Glass portability for future 24/7 Cloud and Windows Desktop placements, and defined concrete user experiences across **Steps 1, 2, and 3**. See [Operator Vision Clarification and Phased User Experience](#operator-vision-clarification-and-phased-user-experience) at the end of this document.
+
 ---
 
 ## 1. Context & Prior Art in `c:\work`
@@ -1047,3 +1049,100 @@ This replaces ruling 2 in my verdict above.
 - **Reading.** Withdrawn: "a feed no widget uses stops reading at once." *Arbiter's recommendation, not yet confirmed by the Operator:* items on the home screen and items with alerts keep their schedule; any other item refreshes when it is opened in the library. The cost is gaps in history charts for items that are not placed.
 
 How long evidence is retained stays the Operator's decision.
+
+---
+
+# Operator Vision Clarification and Phased User Experience
+
+*Recorded 2026-12-30 after reviewing how AIBoard sits alongside frontier AI assistants (Claude, Gemini, ChatGPT + Skills/MCP) and how the Library-first product grows cleanly from an Android phone-first instrument into a multi-surface status platform without rewriting the core.*
+
+## 1. Strategic Clarification: Riding Frontier AI Instead of Fighting It
+
+Consumer AI apps (ChatGPT Tasks, Claude Scheduled Runs/Skills/Artifacts, Gemini Scheduled Actions) already cover **low-frequency chat reminders** (*"check once a morning and message me"*) and **on-demand chat cards**. AIBoard does **not** compete as another conversational assistant that re-runs a web-search prompt on a timer.
+
+Instead, AIBoard owns the permanent **Wire & Glass** layer where chat apps hit structural walls:
+- **\$0-per-tick high-frequency determinism:** Frontier chat tasks invoke an LLM + search turn on every tick (forcing hourly/daily caps to protect subscription margins). AIBoard compiles *out* of the LLM (the **Two-Fold Query**), polling structured endpoints every few minutes for \$0.00 and invoking a rationed model *only* when normalized facts actually change.
+- **Zero-hallucination operational truth:** Compiled Fact Rules validate data timestamps (rejecting months-old `HTTP 200` pages), track rolling state diffs, and assemble safety-critical direction/status lines in code.
+- **Device-local & zero-trust boundaries:** Cloud AI assistants cannot render a zero-battery `TextClock`, inspect the phone's VPN exit IP from the phone's own network interface, read or toggle `ADB_ENABLED`, or make local HTTP calls using secrets locked inside Android Keystore.
+- **Permanent ambient surfaces:** Live instruments belong on your **Android Home Screen**, in a fast **Searchable Library**, and (later) pinned to your **Windows Desktop**—not buried inside yesterday's chat thread.
+
+### Three Clarifications to Section 2
+
+1. **Author in App *or* via AI Skill/MCP — Same Deterministic Gate & Slip:**
+   - Multi-user social widget sharing remains out of scope for now, **but single-user Dossier Import / Push (from an external AIBoard Skill, MCP server, CLI, or `.aiboard` file) is a first-class Day-1 authoring path.**
+   - Because pure reducers perform zero I/O and every imported dossier must pass the phone's **deterministic Gate** and one-screen **plain-language Slip** before entering the Library, feeds authored interactively in Claude, Gemini, or ChatGPT carry the exact same safety, privacy, and truth guarantees as feeds authored inside the app.
+   - This lets AIBoard use frontier coding assistants as an immediate authoring tailwind rather than blocking Build 1 on perfecting an unattended mobile coding agent ("the Kitchen").
+2. **Library Item First; Runtimes & Screens Are Placements (Platform-Neutral Dossier & Glass):**
+   - Extending the December 29 Library ruling: the durable artifact is a **Library Item** made of a platform-neutral **Feed Dossier** (`reads`, pure selector/JS `reduce`, `facts`, `rules`, `model`, `corpus`) and a **Semantic Glass** tree (`StatusPill`, `Metric`, `SectionRows`, `Sparkline`, `ActionChip`, `FooterAge`, etc.)—with **zero Android `RemoteViews` XML/IDs or Kotlin closures inside the dossier schema**.
+   - **Placements** govern where an item runs (`Phone-local` vs. `24/7 Cloud Watch`) and where it projects (`In-App Library`, `Android Home-Screen Widget`, and later `Windows Desktop / Web`).
+   - Portability is derived automatically on the Slip: dossiers using only `web_fetch` / `image_fetch` are **`portable`** (eligible for Cloud Watch and Windows Desktop); dossiers using `device_reading` are **`device_local`** (In-App Library + Android Home Screen).
+3. **Phased Delivery — Wire & Glass First, In-App Kitchen Second, Cloud & Desktop Third:**
+   - Decouples shipping the irreplaceable runtime and ambient display layer (**Step 1**) from the in-app natural-language compiler (**Step 2**) and 24/7 multi-surface cloud sync (**Step 3**).
+
+---
+
+## 2. How AIBoard Feels at Each Stage (Feature Richness & Human-Readable Use Cases)
+
+| Capability | Step 1: Wire, Glass & Skill | Step 2: In-App Prompt Studio | Step 3: 24/7 Cloud Watch & Windows Desktop |
+|---|---|---|---|
+| **How you create a new item** | Use Claude, Gemini, or ChatGPT with the **AIBoard Skill / MCP** (or pick a built-in starter), then **Import / Push** to the phone | **Type plain English directly in the Android app** ("Propose, Then Redirect"), *plus* Skill/MCP import | Type in-app on **Android or Windows/Web**, or push from any AI Skill |
+| **Approval & safety check** | Full **Deterministic Gate + Plain-Language Slip** on the phone before saving | Same Gate + Slip, plus inline **Android Keystore Vault** prompts for private API keys (UC5) | Same Gate + Slip, plus explicit per-item opt-in before moving a `portable` feed to Cloud |
+| **Where feeds execute** | **100% on your Android phone** (shared observation cache, conditional GETs, pure JS/selector reducers, BYOK narration) | **100% on your Android phone** | **Hybrid per item:** `Phone-local` by default, or 1-toggle **24/7 Cloud Watch** for `portable` items |
+| **Where you view & interact** | **In-App Searchable Library** + **Native Android Home-Screen Widgets** | **In-App Searchable Library** + **Native Android Home-Screen Widgets** | **In-App Library** + **Android Home Screen** + **Windows Desktop HUD / Widget** + **Web** |
+| **Alerts & Drift Repair** | Local deterministic alerts (Doze-polite); automatic drift badge on card + Skill-assisted repair diff | Same alerts + **One-Tap In-App AI Repair** with before/after Facts diff & rollback (UC7) | **Instant 24/7 push alerts** (immune to Samsung Freecess/Doze) for Cloud Watch items + synced 1-tap repair |
+
+---
+
+### Step 1 — "Wire, Glass & Skill" (Rich Phone Runtime & Native Widgets, External AI Authoring)
+
+**What actually exists in the app:**
+Even before an in-app prompt compiler exists, the Android app is a complete, daily-driver personal radar and widget runtime:
+- **Searchable Live Library:** Every item you own renders live in a searchable list—whether or not you pin it to your home screen. Opening any item gives tap-to-refresh (with cooldown), a **30-day sparkline/history view** (where tracked), an **Evidence Drawer** (*"Which source reported this, at what data timestamp, and which rule decided?"*), **Rare-State Rehearsal** (*"Preview this card as `CLOSED` and dry-run its alert banner without firing a real notification"*), alert mute/unmute, and secret-free `.aiboard` single-file backup.
+- **One-Tap Dossier Import with Gate & Slip:** Tap any `.aiboard` dossier produced with Claude, Gemini, or ChatGPT (via the `aiboard` Skill) or pushed over local CLI/link. The phone immediately runs the deterministic Gate (live probe freshness, test corpus verification, 1×/2× font-scale fit) and displays the **Slip** in plain words (*which hosts it reads, which phone sensors/permissions it uses, what tapping chips can open or toggle, and whether a runtime BYOK model can ever run*). Nothing executes until you tap **Approve & Save to Library**.
+- **Complete Local Engine ("The Wire"):** Shared observation cache (`ETag` / `If-Modified-Since`, separating `unavailable` from `empty`, `Keep Time` outage carryover), Class 0 device readings (battery, Wi-Fi/carrier, VPN state, phone exit IP, `ADB_ENABLED`, location, next alarm, calendar, steps), deterministic transition/threshold notifications, and Settings for **BYOK runtime narration keys** (used *only* when Class B soft-summary inputs change; structurally disabled for Class 0/A).
+- **Native Android Home-Screen Widgets ("The Glass"):** Pin any Library item to resizable native `RemoteViews` layouts (compact strip, metric tile, multi-section status card, scrollable 500-row list, or 270° rotated vertical strip) with zero-battery live-second `TextClock`, self-aging timestamps/`Chronometer` + scheduled stale-deadline flip, sparkline/webcam bitmaps, and **individual per-chip tap targets**.
+
+**How a user actually uses Step 1 (Day-in-the-Life Use Cases):**
+- **Use Case 1A — Building a bespoke Donner Pass winter card with Claude/Gemini + AIBoard Skill:**
+  At your desk (or in the Claude/Gemini app), you say: *"Use the AIBoard skill to build me an I-80 Donner Pass monitor: EB/WB closure and chain status, past 48h changes, 4-day snow closure risk, and an alert whenever chains or closures hit."* Because you are inside a full frontier coding agent, it probes Caltrans, CHP, NWS, and CDEC interactively with you, catches quirky mileposts and timestamps, verifies the saved-sample corpus, and outputs `i80-donner.aiboard`. You open that file on your phone: AIBoard validates it in two seconds, shows the Slip (*"Reads 5 public gov hosts; uses cheap BYOK model only when forecast/facts change; sends road-status notifications"*), and you tap **Approve**. In your Library you tap **Rehearse → `CLOSED`** to see exactly how emergency red pills look, then tap **Add to Home Screen** to place the `4×2` card.
+- **Use Case 1B — Coffee-shop security check with zero cloud and zero AI cost:**
+  You enable the built-in **Device & Network Guard Strip** (`4×1` home-screen widget + vertical day strip): live 4-city world clocks with ticking seconds, phone battery %, current VPN exit IP & country, and an `ADB` status chip. At an airport cafe you glance at your phone, notice `ADB ON` lit amber, and tap **just the `ADB ON` chip** directly on your home screen—toggling USB Debugging off with read-back confirmation (or jumping straight to Developer Options if `adb` permission wasn't granted). It spends zero AI tokens, zero background polling on the clock, and refreshes exit IP automatically whenever your VPN reconnects.
+- **Use Case 1C — Quiet Library-only monitors & background alerts without home-screen clutter:**
+  You import three more dossiers via the Skill: **USDSEK (alert `< 10.50` + 30-day sparkline)**, **Local Surf Buoy + Webcam**, and **Hourly Electricity Spot Price**. You keep your home screen minimalist and don't pin any of the three—yet USDSEK watches silently in the background and alerts you the afternoon the rate dips below `10.50`, while Surf and Electricity refresh cleanly whenever you open your Library.
+
+---
+
+### Step 2 — "The In-App Prompt Studio & One-Tap Repair" (Self-Contained Mobile Creation & Private Vault)
+
+**What new feature richness unlocks on top of Step 1:**
+- **In-App Natural-Language Prompt Bar ("Propose, Then Redirect"):** Creating or tweaking an item no longer requires a laptop, CLI, or external AI app. Type what you want directly in AIBoard's Studio tab using your configured BYOK key.
+- **Live Launcher-Identical Preview & Conversational Edits:** Within seconds (for clean 1–2 source Class 0/A prompts) or a visible progress run (for multi-source Class B prompts), AIBoard renders the real `AppWidgetHost` preview alongside a plain-English plan (*"I'll check WSDOT ferry departures every 10 minutes; no AI runs after setup"*). Redirect sources (*"Definitely read from source X"*), refine visuals (*"Bigger bold green text, dark slate card"*), or adjust alerts in plain words before approving the Slip.
+- **Source Credentials Vault (UC5):** When a prompt asks for private keyed data (OpenWeatherMap, personal budget API, GitHub/Stripe), AIBoard opens a native **Android Keystore** credential sheet—binding that secret strictly to one approved host on the Slip so raw tokens never enter an LLM prompt or leave the phone in backups.
+- **One-Tap In-App Drift Repair (UC7) & Honest Refusals (UC11):** When an agency alters its XML/JSON months later, the card flags `Source Drifted` instead of showing stale numbers as fresh, and offers a **Repair** button right inside the app—showing a side-by-side **Before vs. After Facts Diff** across all affected widgets with 1-tap rollback. Impossible requests (*"Toggle Wi-Fi radio directly"*) get a clear 1-sentence explanation and the closest working alternative (*"Open Internet quick-panel chip"*).
+
+**How a user actually uses Step 2 (Day-in-the-Life Use Cases):**
+- **Use Case 2A — Spontaneous 30-second creation while out and about:**
+  Waiting for a commuter ferry in the rain, you pull out your phone, open AIBoard, and type: *"Next 3 Bainbridge–Seattle sailings, vessel delay in minutes, and notify me if delays exceed 15m."* AIBoard probes the public transit feed, shows a live preview card, you type *"Highlight delays over 10m in orange and hide vessel capacity,"* tap **Approve** on the Slip, and pin a `3×1` strip before boarding—never seeing a URL, JSON path, or computer.
+- **Use Case 2B — Private personal finance metric with strict secret isolation:**
+  On the couch, you prompt: *"Remaining grocery and dining budget this month from my YNAB API token, updated twice a day."* AIBoard prompts you in a native Keystore sheet to paste your YNAB token once, locks it to `api.ynab.com` on the Slip, and pins a clean two-pill balance tile that updates locally at \$0 ongoing AI cost and never touches a third-party server.
+- **Use Case 2C — Day-90 one-tap repair when a government feed breaks:**
+  Three months after winter starts, highway patrol changes an XML attribute name. Your Donner card immediately displays `CHP feed format changed · Showing Caltrans only · Tap to Repair`. You tap **Repair** on your phone: AIBoard tests a patched parser against your saved blizzard corpus + today's live response, shows *"14/14 saved cases verified; live CHP incidents restored (Updates: Donner 4×2 Card & Commute Strip)"*, and you tap **Apply**—with an **Undo** button kept in item history.
+
+---
+
+### Step 3 — "24/7 Cloud Watch & Multi-Surface Glass" (Deploy from Library to Cloud, Windows Desktop & Web)
+
+**What new feature richness unlocks on top of Steps 1 & 2:**
+- **Per-Item "24/7 Cloud Watch" Toggle:** Every `portable` Library item gains a simple placement switch: **Run on This Phone** vs. **Run 24/7 in Cloud** (deployed seamlessly to the Operator's connected Cloud Run / Cloudflare Worker or hosted AIBoard Cloud, using the exact same platform-neutral Dossier).
+- **Immune to Doze/Freecess + Zero Mobile Data Drain:** Cloud-placed feeds poll continuously even when your phone is off, out of cell coverage, or frozen overnight by Samsung Freecess; preserve gapless 30-day history; shrink a 12-source ~1 GB/month mobile-data workload down to tiny `< 5 KB` facts reads; and deliver **instant push alerts** the minute a threshold crosses at 2 AM.
+- **Deploy from Library to Windows Desktop & Web:** Your Library becomes accessible across devices. From one Library view, toggle per item where it appears:
+  - **In-App Library** (Android, Windows, Web)
+  - **Android Home-Screen Widget** (`RemoteViews` subscriber)
+  - **Windows Desktop Widget / Pinned HUD** (crisp desktop card rendering the exact same semantic `Glass` tree and typed `Facts`—with generous table legibility, hoverable source evidence, and Windows notifications)
+- **Seamless Local + Cloud Coexistence:** Device-bound items (`ADB`, phone battery, phone VPN exit IP, unshared local permissions) stay clearly badged **`Phone-local`** in the Library right beside **`Cloud 24/7`** items—and mashup widgets on Android can subscribe to a Cloud feed's `Facts` alongside local Class 0 phone sensors on the same strip.
+
+**How a user actually uses Step 3 (Day-in-the-Life Use Cases):**
+- **Use Case 3A — Upgrading Donner Pass to 24/7 Cloud Watch + Windows Desktop before a storm:**
+  Thursday evening before driving to Tahoe, you open your Donner Pass item in the Library and flip **24/7 Cloud Watch → ON** and **Pin to Windows Desktop → ON**. All Friday while working on your Windows PC, the `4×3` Forecast Risk card sits quietly in the corner of your desktop monitor, matching your Android home screen fact-for-fact. At 02:12 Saturday while your Samsung phone is deep asleep on the nightstand, I-80 Eastbound flips to `CLOSED`—the cloud runner detects it on the next tick and pushes a single wake-up alert straight to your phone.
+- **Use Case 3B — One personal command library across Windows workstation and pocket phone:**
+  At your Windows PC you keep a 4-card desktop HUD column running from your Library (**Nord Pool Spot Electricity + EV Window**, **Service Uptime / Deploy Status**, **USDSEK 30-Day Sparkline**, and **Local Weather Radar**). On your Android phone, you choose not to clutter your launcher with four big cards: you leave three of them one tap away inside the Android Library app, and pin just a sleek `4×1` home-screen strip combining **Service Uptime (from Cloud Watch)** + **Phone Battery & VPN Exit IP (from Phone-local)** + **ADB Guard Chip**.
