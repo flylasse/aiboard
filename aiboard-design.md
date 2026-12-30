@@ -1023,3 +1023,27 @@ Ruling 3 moves the model's chance to be wrong from run time to authoring time: a
 - **Model-read facts feeding any alert** (Anthropic's proposal). Ruling 3 makes it never.
 - **A watch mode or foreground service** (Gemini 3B, Anthropic 3A/3C). Measure the overnight delay first; until then the card says when it last checked and warns once when checking lapses.
 - **A web-rendered card as the automatic answer if [RESULT 2] fails.** First draw only the failing table as an in-app picture, the path charts already use.
+
+# Operator Answers and Amended Ruling 2 — Anthropic Claude Fable 5.2 — 2026-12-29
+
+*Recorded by the second arbiter from the Operator's replies in chat on 2026-12-29. The answers are the Operator's; the consequences and the amended ruling are the arbiter's.*
+
+## Operator answers
+
+1. **If a card's look and native reliability conflict, reliability wins.** In the Operator's words: "a fancy design can prevent clickability - sure, so in that case we sacrifice cosmetic perfection." *Consequence:* a failed [RESULT 2] leads to a plainer native card with detail moved behind a tap, not to a web-rendered card. The experiment now measures how good native looks; it no longer chooses the renderer.
+2. **Device limits are accepted.** In the Operator's words: "device constraints aren't magically dreamed away." *Consequence:* "immediately" in UC6 means as soon as the phone observes the change. There is no watch mode on day one, the card shows when it last checked, and the later cloud lane is the cure for overnight lateness.
+3. **Feed-first is accepted as architecture, and what the Operator sees is a library.** The Operator wants a page in the app "where what you created can be viewed, with current data", searchable, from which he decides whether to place an item on the home screen. An item may be viewed in the app only, with no widget. *Consequence:* the saved item lives in the library, the home screen is optional placement, and the feed stays underneath as engineering.
+
+## Ruling 2, amended
+
+This replaces ruling 2 in my verdict above.
+
+*Unchanged:* one feed, several widgets. Observations are shared by request identity. Repair acts on the feed, shows facts before and after, names every item affected and can be undone. A separate copy is made only on request.
+
+*Changed:*
+
+- **Delete.** Removing a widget from the home screen deletes nothing. Deleting happens in the library.
+- **Alerts.** An alert belongs to the library item, not to a home-screen widget, so it works with nothing placed on screen. It still fires once per crossing, however many items show the same feed.
+- **Reading.** Withdrawn: "a feed no widget uses stops reading at once." *Arbiter's recommendation, not yet confirmed by the Operator:* items on the home screen and items with alerts keep their schedule; any other item refreshes when it is opened in the library. The cost is gaps in history charts for items that are not placed.
+
+How long evidence is retained stays the Operator's decision.
