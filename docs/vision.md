@@ -100,6 +100,9 @@ These are wanted, or possible, but not part of the first release. The first rele
 - **The same Library on a Windows desktop**, for Items that do not depend on the phone.
 - **Running chosen Items around the clock in the cloud**, opted into per Item. This is the cure for alerts that a
   sleeping phone delivers late.
+- **Actions on systems outside the phone**, such as smart-home controls or webhooks.
+- **Sharing Items between people.** Installing one's own Item from one's own assistant is not sharing, and is in the
+  first release.
 - **A store release.**
 
 ### Out of scope
@@ -107,10 +110,11 @@ These are wanted, or possible, but not part of the first release. The first rele
 - **An AI authoring studio in the app.** No prompt bar, no conversational editing, no in-app design agent. This was the
   centre of the first ideas and was dropped.
 - **A general AI assistant**, or prompts re-run on a timer.
-- **A model deciding a status or an alert.**
+- **Letting an AI model judge, while an Item runs, what is true or when to alert.** Whether the road is `CLOSED`, and
+  whether to send the alert, follows from a fixed rule applied to the agency's data. A model may only word the softer
+  text around it, such as what changed and what is expected. It can misread a report, and a wrong `OPEN` is the worst
+  mistake an Item can make.
 - **A permanent watch mode** that keeps the phone awake for faster alerts.
-- **Actions on systems outside the phone**, such as smart-home controls or webhooks, for now.
-- **Sharing Items between people**, for now. Installing one's own Item from one's own assistant is not sharing.
 - **Manual wiring** of data paths, plug-in types and widget slots, as in the earlier Signalboard app.
 
 ## Constraints
