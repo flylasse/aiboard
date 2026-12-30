@@ -1,0 +1,182 @@
+# Vision: AIBoard
+
+**Status:** Draft for the Operator's review, 2026-12-30.
+
+This vision is drawn from the [initial design ideas](brainstorming/initial-design-ideas.md) and follows the most
+recent decision on every point. Points the Operator has not ruled on are listed under [Open points](#open-points),
+not settled here.
+
+## Mission
+
+Some questions matter many times a day: is the pass open, has the exchange rate dropped, is USB debugging still on?
+The answers are scattered over agency sites, data services and the phone's own settings. An AI assistant can find and
+combine them, but its answer sits in a chat, ages without saying so, and costs a model call each time it is asked
+again. A widget app that can be configured for anything asks its user to work like a developer.
+
+AIBoard is the Android app that keeps such answers live. The user designs an **Item** in conversation with the AI
+assistant of their choice, helped by a **Skill** that AIBoard supplies. They install the Item on their phone, and from
+then on AIBoard runs it there: it reads the sources, turns them into facts by fixed rules, shows them in a searchable
+**Library** and on the home screen, sends alerts, and says plainly when it no longer knows.
+
+The assistant does the thinking once, while the Item is being made. The phone then does the same thing every time,
+at no model cost unless the Item needs a model to put changed facts into words.
+
+AIBoard does not compete with the assistants. Chatting, searching, designing and previewing are theirs, and so,
+increasingly, are simple home-screen widgets. AIBoard takes what they do not cover: several sources reduced to facts by
+code, alerts when a value crosses a line, the phone's own readings and settings, private data that stays on the phone,
+and no model call on a schedule.
+
+## Target users
+
+- **The Operator** runs AIBoard on their own phone and is its first and only user for now. They are at ease with an AI
+  assistant and with a one-time technical setup step, but should never have to find a data path, write a parser or
+  rebuild the app to get a new Item. They need to trust what a glance tells them.
+- **A later user** installs a published AIBoard. They are not served by the first release, but nothing in it may stand
+  in the way of a store release.
+
+The AI assistant is not a user, but it is where Items are made. AIBoard therefore has to be usable by any capable
+assistant, not by one provider's.
+
+## Goals
+
+- **Describe it, don't configure it.** The Operator says what they want in plain words, to the assistant. The assistant
+  proposes where the data comes from, how often it is read, whether a model is needed and what it will look like. The
+  Operator can redirect any of it, including "get this from source X". Questions are asked only when the answer changes
+  cost, privacy or meaning.
+- **A new Item never needs a new app release.** Only a new way of reading data, or a new phone reading, does.
+- **Never state something false.** Rules in code decide a status, a direction, a quantity and every alert. A model's
+  words never do. Freshness is judged by the data's own time, not by whether the source answered. A failed read is not
+  shown as "nothing to report", and an old answer is never shown as a fresh one.
+- **Two Items never disagree about the same thing.** Items that show the same road or rate share the same facts, one
+  reading of the source, and one repair.
+- **Pay for thinking once.** An Item that only shows data or phone readings can never call a model at run time. An Item
+  that needs a model for its wording calls it only when the facts it describes have changed, within spending limits the
+  Operator sets, and falls back to plain text when the budget or the connection is gone.
+- **Nothing runs without consent.** Before an Item is saved, the phone checks it (the **Gate**) and shows one screen in
+  plain words (the **Slip**): what it reads, which phone readings and permissions it uses, what a tap can open or
+  change, and what a model may be sent. The phone enforces what was approved. An Item that wants more later has to
+  ask again.
+- **Answer "why does it say that?"** For any Item the Operator can see which source said what, as of when, and which
+  rule decided. They can also see states that are not happening today, such as a closed road, and try the alert.
+- **An honest no.** A request that cannot be met lawfully, reliably or within Android's rules gets a short reason and
+  the nearest thing that can be done. AIBoard never fakes data and never reads a source that forbids it.
+- **Good to look at, reliable first.** Items look designed, not configured. Where looks conflict with working taps,
+  readable text or a truthful age, reliability wins.
+
+## Scope
+
+### In scope
+
+The first release, called *Wire, Glass & Skill* in the design ideas, runs entirely on the phone.
+
+- **Making an Item outside the app.** A Skill that lets an AI assistant design an Item with the Operator, show a likeness
+  of it, and produce it in a form the phone can install.
+- **Installing an Item.** The Gate and the Slip, then the Library. Taps, phone readings, permissions and alerts can only
+  be tried after installing, so the Operator can rehearse them before placing the Item on the home screen.
+- **Changing an Item by rebuilding it** in the assistant and installing it again.
+- **The Library.** Every Item the Operator owns, searchable and with current data. An Item can live there alone;
+  placing it on the home screen is a choice, and removing it from the home screen does not delete it.
+- **Home-screen widgets**, from a single value to a status card with several sections, a long list, a live clock or a
+  rotated strip, with separate things to tap inside one widget.
+- **Reading data** from public web sources that need no key, from still images such as webcams, and from the phone
+  itself: battery, network, VPN, exit address, USB debugging, location, next alarm, calendar, steps.
+- **Mixing** sources that change at different speeds in one Item, each read at its own pace, with refresh on demand.
+- **Acting on the phone** from a widget: opening the right settings page or, where Android and the Operator's setup
+  allow, switching the setting and confirming the result.
+- **Alerts** when a fact changes or crosses a value, decided by rules on the phone. They belong to the Item, so they
+  work when it is not on the home screen.
+- **History**, enough for "what changed lately" and for small charts.
+- **Noticing a changed or broken source** and saying so on the Item. The repair is a rebuild in the assistant.
+- **Optional model wording** at run time, for softer text such as what changed and what is expected, paid with the
+  Operator's own AI keys.
+- **Backup** of an Item as a single file that holds no secrets.
+
+### Later
+
+These are wanted, or possible, but not part of the first release. The first release must leave room for them.
+
+- **Sources that need a key or a sign-in**, with the secret held on the phone and never shown to a model.
+- **Changing an Item inside the app** instead of rebuilding it.
+- **The same Library on a Windows desktop**, for Items that do not depend on the phone.
+- **Running chosen Items around the clock in the cloud**, opted into per Item. This is the cure for alerts that a
+  sleeping phone delivers late.
+- **A store release.**
+
+### Out of scope
+
+- **An AI authoring studio in the app.** No prompt bar, no conversational editing, no in-app design agent. This was the
+  centre of the first ideas and was dropped.
+- **A general AI assistant**, or prompts re-run on a timer.
+- **A model deciding a status or an alert.**
+- **A permanent watch mode** that keeps the phone awake for faster alerts.
+- **Actions on systems outside the phone**, such as smart-home controls or webhooks, for now.
+- **Sharing Items between people**, for now. Installing one's own Item from one's own assistant is not sharing.
+- **Manual wiring** of data paths, plug-in types and widget slots, as in the earlier Signalboard app.
+
+## Constraints
+
+- **Android phone, no backend.** Everything in the first release works without a server of AIBoard's own.
+- **Android sets the limits.** The system delays background work, Samsung's version most of all, and forbids some
+  switches such as Wi-Fi. An alert comes as soon as the phone notices the change, which can be late overnight. AIBoard
+  shows when it last checked instead of hiding this.
+- **Installed directly at first.** The first release is sideloaded for one Operator, and one-time setup through a
+  computer is acceptable.
+- **Personal data stays on the phone.** It goes to a model or another service only if the Operator allows it for that
+  Item. Secrets never reach a model.
+- **Outside content is data, never instructions.** Nothing a web page says can widen what an Item may do.
+- **Independent of any one AI provider**, for making Items and for wording them at run time.
+- **Items are not tied to Android** in how they are described, so that the later desktop and cloud placements do not
+  mean remaking them.
+- **Small enough for one person** to build and maintain with AI coding tools. Signalboard is the warning.
+- **Specification first.** AIBoard is developed with the AI Unified Process. The specification in `docs/` is the source
+  of truth, and the design ideas are evidence of intent.
+
+## Success measures
+
+These are proposed in this draft, mostly from the tests the design ideas ask for.
+
+- The Operator keeps several Items in daily use and makes new ones without a developer changing the app.
+- The hard case works on the phone alone: an I-80 Donner Pass Item, made through the Skill, gives the right status on
+  every saved sample and through a real winter storm, at a data and battery cost the Operator accepts.
+- A second complex Item, over sources nobody prepared for, is made the same way. Donner alone proves little, because it
+  has already been built once by hand.
+- Items without model wording make no model calls, and showing the same facts in a second place adds no reads, no model
+  calls and no extra alerts.
+- No Item is found showing old data as fresh, or a wrong status. Faults planted on purpose, such as swapped directions or
+  an outdated timestamp, are caught before the Item can be saved.
+- When a source changes its format, the Item says so before the Operator finds out some other way.
+- At least two assistants from different providers can make an Item that passes the Gate.
+
+## How the vision got here
+
+| Stage | What it settled |
+|---|---|
+| **Signalboard** | A capable widget app, but every new kind of data meant wiring, scripts or a rebuild. It proved that the phone's own readings, clocks and settings are worth having. |
+| **The I-80 Donner Pass prototype** | An afternoon's work showed that official sources, fixed rules and a sparing use of a cheap model make a better card than a general-purpose app. |
+| **First brief, December 28** | One prompt becomes a fixed data fetch and, where needed, a fixed model step. The app itself was to be the place to type the prompt. Eleven use cases and the phone-only first release date from here. |
+| **Proposals and reviews, December 28–29** | Four models converged: facts first, code states the status, native widgets instead of pictures of web pages, tests that stay with the Item. |
+| **Operator's answers, December 29** | Reliability over looks, the phone's limits accepted, and the Library as the home of every Item, with the home screen as optional placement. |
+| **Clarification, December 30** | AIBoard works alongside the AI assistants. Items may come from one, and are described so that they can later run and appear elsewhere. |
+| **Decision, later on December 30** | The in-app Prompt Studio is dropped: the assistants already do that and have begun making simple widgets themselves. Making happens there; running, showing, alerting and guarding happen here. |
+
+## Open points
+
+**For the Operator to decide:**
+
+1. Which assistants must be able to make an Item: only coding agents with a shell, or the consumer chat apps too? Making
+   an Item from the phone alone depends on this.
+2. How is an Item installed: opening a file, the share sheet, a push from a computer, or something else?
+3. When do key-protected sources arrive, now that the step that held them is gone?
+4. How long is history kept? About 30 days was recommended, and less for personal data.
+5. How exact may a location be when it leaves the phone? Rounding it to the area was recommended.
+6. Should an Item with alerts warn once when it can no longer check its source? This was recommended.
+7. Do Items that are neither on the home screen nor carrying alerts refresh only when opened? This was recommended; it
+   leaves gaps in their history.
+8. What is an "Item" called in the app? The Operator has left the word open.
+
+**Assumed in this draft from the arbiter's recommendations, not confirmed:**
+
+- Installing a rebuilt Item over an existing one updates it: placement, history and alerts are kept, the Slip shows only
+  what changed in what it may access, and the previous version can be restored.
+- The assistant can run the same checks as the Gate before the file reaches the phone, and can be given the phone's own
+  report when something fails there.

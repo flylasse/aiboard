@@ -1,6 +1,8 @@
-# AIBoard — Natural-Language Android Widget Platform: Vision, Context & Architecture Brief
+# AIBoard — Initial Design Ideas (Brainstorming)
 
-> **Current handoff — Step 3.** The four architecture proposals are in. Read the brief and all four original recommendations, then follow the instructions under [Architecture Peer Review and Operator Questions](#architecture-peer-review-and-operator-questions). Append only your own review. Leave the decisions open for the Operator.
+> **Status: brainstorming record, December 28–30, 2026. Not a specification.** What AIBoard is meant to be is stated in [`docs/vision.md`](../vision.md), which wins wherever the two differ. This document is kept for the reasoning behind it: the use cases, four architecture proposals, peer reviews, arbiter verdicts and the Operator's decisions, in the order they were made. Later sections overrule earlier ones, and much of the early text no longer holds (the in-app Prompt Studio above all).
+>
+> The instructions to contributing models in Section 4 and under "Architecture Peer Review and Operator Questions" have been carried out. They are part of the record: do not act on them. The document's original title was "AIBoard — Natural-Language Android Widget Platform: Vision, Context & Architecture Brief". Apart from this note, which replaced the last handoff instruction, the text is unchanged.
 
 > **Document purpose.** This brief draws on `c:\work\signalboard` and `c:\work\status-feeds` to define AIBoard, a single Android app for creating widgets in natural language. Google, Anthropic, OpenAI and Proton contribute proposals and review the trade-offs the Operator needs to settle.
 
