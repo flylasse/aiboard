@@ -8,6 +8,8 @@
 
 > **Revision, December 30, 2026:** Following both Arbiter Verdicts and the December 29 Library-first ruling, the Operator clarified how AIBoard positions alongside frontier AI assistants (Skills/MCP), ensured platform-neutral Dossier & Glass portability for future 24/7 Cloud and Windows Desktop placements, and defined concrete user experiences across **Steps 1, 2, and 3**. See [Operator Vision Clarification and Phased User Experience](#operator-vision-clarification-and-phased-user-experience) at the end of this document.
 
+> **Revision, December 30, 2026 (later the same day):** The Operator dropped the in-app Prompt Studio, Step 2 of that clarification. Items are authored and changed in a frontier AI assistant through the AIBoard skill, then installed on the phone. What the runtime does stays in scope. See [Operator Decision on Step 2 and Arbiter Comments](#operator-decision-on-step-2-and-arbiter-comments--anthropic-claude-fable-52--2026-12-30) at the end of this document.
+
 ---
 
 ## 1. Context & Prior Art in `c:\work`
@@ -1146,3 +1148,76 @@ Even before an in-app prompt compiler exists, the Android app is a complete, dai
   Thursday evening before driving to Tahoe, you open your Donner Pass item in the Library and flip **24/7 Cloud Watch → ON** and **Pin to Windows Desktop → ON**. All Friday while working on your Windows PC, the `4×3` Forecast Risk card sits quietly in the corner of your desktop monitor, matching your Android home screen fact-for-fact. At 02:12 Saturday while your Samsung phone is deep asleep on the nightstand, I-80 Eastbound flips to `CLOSED`—the cloud runner detects it on the next tick and pushes a single wake-up alert straight to your phone.
 - **Use Case 3B — One personal command library across Windows workstation and pocket phone:**
   At your Windows PC you keep a 4-card desktop HUD column running from your Library (**Nord Pool Spot Electricity + EV Window**, **Service Uptime / Deploy Status**, **USDSEK 30-Day Sparkline**, and **Local Weather Radar**). On your Android phone, you choose not to clutter your launcher with four big cards: you leave three of them one tap away inside the Android Library app, and pin just a sleek `4×1` home-screen strip combining **Service Uptime (from Cloud Watch)** + **Phone Battery & VPN Exit IP (from Phone-local)** + **ADB Guard Chip**.
+
+---
+
+# Operator Decision on Step 2 and Arbiter Comments — Anthropic Claude Fable 5.2 — 2026-12-30
+
+*Recorded by the second arbiter from the Operator's replies in chat on 2026-12-30. The decisions are the Operator's; the evidence, the consequences and the open points are the arbiter's. This amends the clarification above. The Operator has said the vision is not finished.*
+
+## Operator decisions
+
+The Operator asked whether Step 2 is needed at all. The arbiter recommended dropping the in-app Prompt Studio, and the Operator agreed with the clarifications in 2 and 3.
+
+1. **Authoring happens in a frontier AI assistant, not in the app.** The in-app Prompt Studio, Step 2 of the clarification above, leaves the plan. In the Operator's words: "i don't want to reinvent the wheel", and the vision should be one "that doesn't compete directly with the big ai providers". The user goes "to claude or chatgpt or other with a supplied skill to build the widget or report or whatever we call it", then will "install it somehow in the 'wire and glass'".
+2. **On day 1, a change after install is a rebuild.** In the Operator's words: "for a day 1 it's fine to rebuild it in the frontier ai provider". Changing an item inside the app "can be later".
+3. **What the runtime does stays in scope.** In the Operator's words: "device info and settings, taps, cost cadence, sources, alerts, portability, etc, yeah i think it should be in scope still. when you build the app in frontier ai, those details are discussed, you see a preview, but obviously need to install it to test the controls."
+4. **Step 3 stays later.** In the Operator's words: "the current step 3 allows for windows and maybe cloud execution".
+
+## Evidence behind decision 1
+
+On December 14, 2026 Anthropic released home-screen widgets that Claude builds from a chat request, in beta on the Pro, Max and Ultra plans, for Android 12 and later and for iOS. Google announced "Create My Widget" for Gemini in May 2026; I saw only a search summary of that announcement and have not read it. Step 2 as written (type plain English, see a preview, add to the home screen) describes that product.
+
+Two lines in the clarification above are out of date as a result:
+
+- *"Consumer AI apps ... already cover low-frequency chat reminders and on-demand chat cards."* They now cover home-screen widgets as well.
+- *"Permanent ambient surfaces"* as something AIBoard owns. Being on the home screen is no longer a difference by itself.
+
+Anthropic's own pages, read on 2026-12-30, state these limits for its widgets. The feature is in beta, so any of them may change:
+
+- A widget usually refreshes every 15 to 60 minutes. It may ask Claude 30 times a day, and those requests count against the plan's usage.
+- A widget reads one connected app, or websites the user approves. Some sites that need a key are not usable.
+- The phone's location is not available. No device readings or system settings are described.
+- A timer or reminder on a widget does not ring or send a notification, and no alert on a value is described.
+- Widgets cannot be shared, and no way to import one is described. Updates pause after seven days without opening the app.
+
+That is the lane left to AIBoard, and it is the scope the Operator kept in decision 3: several sources reduced to facts by code, alerts on a crossing, device readings and actions, secrets kept on the phone, and no model call on a tick.
+
+Sources: [Make your own phone widgets with Claude](https://claude.com/blog/make-widgets); [Make your own home screen widgets with Claude for Android](https://support.claude.com/en/articles/18999073); [A smarter, more proactive Android with Gemini Intelligence](https://blog.google/products-and-platforms/platforms/android/gemini-intelligence) (not read).
+
+## Consequences
+
+**Two phases remain:** *Wire, Glass & Skill* now, and *Cloud & Windows* later. The pieces of the former Step 2 go as follows.
+
+| Former Step 2 piece | Now |
+|---|---|
+| Prompt bar, live preview, conversational edits | In the assistant, through the skill. Dropped from the app. |
+| Changing an item after install | Day 1: rebuild in the assistant and install again. In the app: later. |
+| Repair after source drift (UC7) | The phone still detects drift with deterministic checks and says so on the card. The fix is a rebuild in the assistant. |
+| The honest no (UC11) | The skill gives it during authoring. The Gate gives it at install for anything the phone cannot verify. |
+| Source Credentials Vault (UC5) | Not day 1, as in the Scope Decisions. *Arbiter's recommendation, not confirmed by the Operator:* keep it on the roadmap as a small step of its own, because holding a secret in Android Keystore, bound to one host, is a job only the phone can do. |
+
+**The preview is in the assistant; the test is on the phone.** The skill draws the card from the same Glass tree the phone will draw, filled with the data the assistant fetched and with stand-in values for device readings. It is a likeness, not the launcher's rendering. Controls, device readings, permissions, fit at the largest font and alerts can be proven only after install. Rare-State Rehearsal (UC8) and the Gate are where that happens, before anything is placed on the home screen.
+
+**Installing over an existing item must be an update.** *Arbiter's consequence; the Operator has not ruled on it.* Every change on day 1 is a rebuild, so an install that carries the identity of an item already in the library replaces it in place. Home-screen placements, history and alert state are kept, the Slip shows only what changed in what the item may access, and the previous version can be restored. Without this, a font change costs the 30-day history and a re-pin.
+
+**"Propose, Then Redirect" moves into the skill.** The plan in plain words, the redirect to a named source and the questions about cost, privacy and meaning become the skill's instructions to the assistant. Section 2's "Board / Prompt Studio (Primary Surface)" and "Natural language is the interface; the app handles the engineering silently" no longer describe the app. The app is the library, the runtime and the glass, and the language lives in the assistant. The document's title has the same problem.
+
+**AI keys in the app are for run time only.** Authoring spends the assistant's subscription. The BYOK keys in Settings pay only for Class B narration, and UC7's authoring budget no longer applies to the app.
+
+**The skill needs three things the clarification does not name.**
+
+- *The Gate, runnable off the phone.* The assistant needs the same checks the phone will apply. Otherwise it learns of a failure only after the Operator has carried the file over. This asks for a core that runs outside Android, which Step 3 needs too.
+- *A way back from the phone.* The Gate's report, and samples the phone captured itself (it sees the network the widget will see), have to reach the assistant in a form it can read. For a sideloaded first release, a file and `adb` are enough.
+- *No dependence on one assistant.* The dossier format and the Gate are the product. The skill is a thin wrapper around them, so any assistant that can read the format and run the Gate can author.
+
+**The first arbiter's accepted risk shrinks; mine remains.** The first arbiter's risk was an unattended agent writing rules for unfamiliar sources. Authoring is now attended, in a full coding agent with the Operator watching. My own accepted risk is untouched: the same model writes the rule and its expected answers. The planted-fault test in my verdict applies unchanged.
+
+**[RESULT 1] gets cheaper.** It becomes: write the dossier format, the off-phone Gate and the skill, then author the Donner feed with them against the 14 saved payloads. No Android code is needed to run it.
+
+## Open points for the Operator
+
+1. **Which assistants can author.** I expect a coding agent with a shell (Claude Code, Codex, Gemini CLI) to manage. Whether the consumer chat apps can reach the agency feeds and keep raw samples is untested, and making an item from the phone alone (the ferry case, 2A) depends on it.
+2. **How an item is installed:** opening a file, the share sheet, a push over `adb`, or something else.
+3. **Whether an install over an existing item keeps its history and placements,** as proposed above.
+4. **Where the Vault sits,** now that there is no Step 2 to hold it.
