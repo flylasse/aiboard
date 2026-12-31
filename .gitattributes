@@ -1,0 +1,5 @@
+# Text files are stored with LF.
+* text=auto
+
+# The AIUP Marketplace copy keeps LF on every platform, so it compares cleanly with upstream.
+vendor/aiup-marketplace/** text=auto eol=lf
