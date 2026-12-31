@@ -8,7 +8,7 @@ not settled here.
 
 ## Mission
 
-Some questions matter many times a day: is the pass open, has the exchange rate dropped, is USB debugging still on?
+Some questions matter many times a day: is my train late, has the exchange rate dropped, is USB debugging still on?
 The answers are scattered over agency sites, data services and the phone's own settings. An AI assistant can find and
 combine them, but its answer sits in a chat, ages without saying so, and costs a model call each time it is asked
 again. A widget app that can be configured for anything asks its user to work like a developer.
@@ -43,22 +43,26 @@ assistant, not by one provider's.
   proposes where the data comes from, how often it is read, whether a model is needed and what it will look like. The
   Operator can redirect any of it, including "get this from source X". Questions are asked only when the answer changes
   cost, privacy or meaning.
+- **Each Item decides its own behaviour.** What to do when a source or a model does not answer, when to warn, how long to
+  keep history, when to refresh and how exact a location to use depend on what the Item is for. The Operator and the
+  assistant settle them while designing it. AIBoard offers the choices and carries them out; it sets only the few rules
+  that hold for every Item, such as consent and never showing old data as fresh.
 - **A new Item never needs a new app release.** Only a new way of reading data, or a new phone reading, does.
 - **Never state something false.** Rules in code decide a status, a direction, a quantity and every alert. A model's
   words never do. Freshness is judged by the data's own time, not by whether the source answered. A failed read is not
   shown as "nothing to report", and an old answer is never shown as a fresh one.
-- **Two Items never disagree about the same thing.** Items that show the same road or rate share the same facts, one
+- **Two Items never disagree about the same thing.** Items that use the same source data share the same facts, one
   reading of the source, and one repair.
 - **Pay for thinking once.** An Item that only shows data or phone readings can never call a model at run time. Whether
   an Item needs a model is decided while it is designed. One that does calls it only when the facts it describes have
-  changed, within spending limits the Operator sets. When it cannot, because there is no AI key, the budget is spent or
-  the provider does not answer, the Item shows an error that says why, not a lesser version of itself.
+  changed, within spending limits the Operator sets. Without an AI key it shows an error that says so. What it does when
+  the budget is spent or the provider does not answer is part of its design.
 - **Nothing runs without consent.** Before an Item is saved, the phone checks it (the **Gate**) and shows one screen in
   plain words (the **Slip**): what it reads, which phone readings and permissions it uses, what a tap can open or
   change, and what a model may be sent. The phone enforces what was approved. An Item that wants more later has to
   ask again.
 - **Answer "why does it say that?"** For any Item the Operator can see which source said what, as of when, and which
-  rule decided. They can also see states that are not happening today, such as a closed road, and try the alert.
+  rule decided. They can also see states that are not happening today, such as a value crossing its limit, and try the alert.
 - **An honest no.** A request that cannot be met lawfully, reliably or within Android's rules gets a short reason and
   the nearest thing that can be done. AIBoard never fakes data and never reads a source that forbids it.
 - **Good to look at, reliable first.** Items look designed, not configured. Where looks conflict with working taps,
@@ -114,10 +118,9 @@ These are wanted, or possible, but not part of the first release. The first rele
 - **An AI authoring studio in the app.** No prompt bar, no conversational editing, no in-app design agent. This was the
   centre of the first ideas and was dropped.
 - **A general AI assistant**, or prompts re-run on a timer.
-- **Letting an AI model judge, while an Item runs, what is true or when to alert.** Whether the road is `CLOSED`, and
-  whether to send the alert, follows from a fixed rule applied to the agency's data. A model may only word the softer
-  text around it, such as what changed and what is expected. It can misread a report, and a wrong `OPEN` is the worst
-  mistake an Item can make.
+- **Letting an AI model judge, while an Item runs, what is true or when to alert.** A status, a
+  number or an alert follows from a fixed rule applied to the source's data, so the same data always gives the same
+  answer. A model can misread its input, so it may only summarise and explain.
 - **A permanent watch mode** that keeps the phone awake for faster alerts.
 - **Manual wiring** of data paths, plug-in types and widget slots, as in the earlier Signalboard app.
 
@@ -152,13 +155,13 @@ These are wanted, or possible, but not part of the first release. The first rele
 These are proposed in this draft, mostly from the tests the design ideas ask for.
 
 - The Operator keeps several Items in daily use and makes new ones without a developer changing the app.
-- The hard case works on the phone alone: an I-80 Donner Pass Item, made through the Skill, gives the right status on
-  every saved sample and through a real winter storm, at a data and battery cost the Operator accepts.
-- A second complex Item, over sources nobody prepared for, is made the same way. Donner alone proves little, because it
-  has already been built once by hand.
+- The Operator can make very different Items: a single value, a long list, a strip of phone readings with things to tap,
+  a chart, and a comment distilled from many sources.
+- An Item that combines many unfamiliar sources can be made through the Skill without anyone writing its rules by hand,
+  and runs on the phone alone at a data and battery cost the Operator accepts.
 - Items without model wording make no model calls, and showing the same facts in a second place adds no reads, no model
   calls and no extra alerts.
-- No Item is found showing old data as fresh, or a wrong status. Faults planted on purpose, such as swapped directions or
+- No Item is found showing old data as fresh, or a wrong status. Faults planted on purpose, such as swapped values or
   an outdated timestamp, are caught before the Item can be saved.
 - The same Item, given the same saved data, produces the same facts and alerts on a computer as on the phone.
 - When a source changes its format, the Item says so before the Operator finds out some other way.
@@ -184,16 +187,13 @@ These are proposed in this draft, mostly from the tests the design ideas ask for
    an Item from the phone alone depends on this.
 2. How is an Item installed: opening a file, the share sheet, a push from a computer, or something else?
 3. When do key-protected sources arrive, now that the step that held them is gone?
-4. How long is history kept? About 30 days was recommended, and less for personal data.
-5. How exact may a location be when it leaves the phone? Rounding it to the area was recommended.
-6. Should an Item with alerts warn once when it can no longer check its source? This was recommended.
-7. Do Items that are neither on the home screen nor carrying alerts refresh only when opened? This was recommended; it
-   leaves gaps in their history.
-8. What is an "Item" called in the app? The Operator has left the word open.
+4. What is an "Item" called in the app? The Operator has left the word open.
 
 **Assumed in this draft from the arbiter's recommendations, not confirmed:**
 
 - Installing a rebuilt Item over an existing one updates it: placement, history and alerts are kept, the Slip shows only
   what changed in what it may access, and the previous version can be restored.
+- The Skill suggests sensible defaults for the choices each Item makes, such as about 30 days of history, a location
+  rounded to the area, and one warning when an Item with alerts can no longer check its source.
 - The assistant can run the same checks as the Gate before the file reaches the phone, and can be given the phone's own
   report when something fails there.
