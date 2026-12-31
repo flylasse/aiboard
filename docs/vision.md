@@ -49,9 +49,10 @@ assistant, not by one provider's.
   shown as "nothing to report", and an old answer is never shown as a fresh one.
 - **Two Items never disagree about the same thing.** Items that show the same road or rate share the same facts, one
   reading of the source, and one repair.
-- **Pay for thinking once.** An Item that only shows data or phone readings can never call a model at run time. An Item
-  that needs a model for its wording calls it only when the facts it describes have changed, within spending limits the
-  Operator sets, and falls back to plain text when the budget or the connection is gone.
+- **Pay for thinking once.** An Item that only shows data or phone readings can never call a model at run time. Whether
+  an Item needs a model is decided while it is designed. One that does calls it only when the facts it describes have
+  changed, within spending limits the Operator sets. When it cannot, because there is no AI key, the budget is spent or
+  the provider does not answer, the Item shows an error that says why, not a lesser version of itself.
 - **Nothing runs without consent.** Before an Item is saved, the phone checks it (the **Gate**) and shows one screen in
   plain words (the **Slip**): what it reads, which phone readings and permissions it uses, what a tap can open or
   change, and what a model may be sent. The phone enforces what was approved. An Item that wants more later has to
@@ -87,8 +88,9 @@ The first release, called *Wire, Glass & Skill* in the design ideas, runs entire
   work when it is not on the home screen.
 - **History**, enough for "what changed lately" and for small charts.
 - **Noticing a changed or broken source** and saying so on the Item. The repair is a rebuild in the assistant.
-- **Optional model wording** at run time, for softer text such as what changed and what is expected, paid with the
-  Operator's own AI keys.
+- **Model-written text** at run time, for Items designed to need it, such as one that distils ten sources into a short
+  comment. It is paid with the Operator's own AI key, entered in the app. The Slip says when an Item needs a key. Items
+  that only fetch and show data work without one.
 - **Backup** of an Item as a single file that holds no secrets.
 
 ### Later
