@@ -190,7 +190,10 @@ These are proposed in this draft, mostly from the tests the design ideas ask for
    allow decides the answer: a file or a link needs no server, while a connector probably needs a small one, which the
    first release otherwise does without.
 2. What is an "Item" called in the app? The word has to cover a report, an overview, a feed, an alert and
-   a widget, on the phone and on Windows.
+   a widget, on the phone and on Windows. "Item" is a placeholder until this is decided.
+   - *Suggestions so far:* Boardlet (the Operator's own idea), Lookout, Monitor (perhaps too technical), Beacon, Ticker,
+     Scout, Peek, Vigil.
+   - *Less liked:* Card, Board, Brief, Glance. "Widget" alone is too narrow, because an Item can live in the Library only.
 
 **Assumed in this draft from the arbiter's recommendations, not confirmed:**
 
