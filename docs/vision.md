@@ -34,8 +34,9 @@ and no model call on a schedule.
 - **A later user** installs a published AIBoard. They are not served by the first release, but nothing in it may stand
   in the way of a store release.
 
-The AI assistant is not a user, but it is where Items are made. AIBoard therefore has to be usable by any capable
-assistant, not by one provider's.
+The AI assistant is not a user, but it is where Items are made. That means the ordinary chat apps people already use,
+with their skills and connectors, and not only coding tools for developers. It also means any capable assistant, not one
+provider's.
 
 ## Goals
 
@@ -74,8 +75,9 @@ assistant, not by one provider's.
 
 The first release, called *Wire, Glass & Skill* in the design ideas, runs entirely on the phone.
 
-- **Making an Item outside the app.** A Skill that lets an AI assistant design an Item with the Operator, show a likeness
-  of it, and produce it in a form the phone can install.
+- **Making an Item in a consumer chat app**, on the phone or on a computer. A Skill lets the assistant design an Item with
+  the Operator, show a likeness of it, and produce it in a form the phone can install. No coding tool, command line or
+  computer is needed.
 - **Installing an Item.** The Gate and the Slip, then the Library. Taps, phone readings, permissions and alerts can only
   be tried after installing, so the Operator can rehearse them before placing the Item on the home screen.
 - **Changing an Item by rebuilding it** in the assistant and installing it again.
@@ -165,7 +167,8 @@ These are proposed in this draft, mostly from the tests the design ideas ask for
   an outdated timestamp, are caught before the Item can be saved.
 - The same Item, given the same saved data, produces the same facts and alerts on a computer as on the phone.
 - When a source changes its format, the Item says so before the Operator finds out some other way.
-- At least two assistants from different providers can make an Item that passes the Gate.
+- Someone who is not a developer can make an Item in a chat app on the phone and install it there, without a computer.
+- Chat apps from at least two providers can make an Item that passes the Gate.
 
 ## How the vision got here
 
@@ -183,11 +186,11 @@ These are proposed in this draft, mostly from the tests the design ideas ask for
 
 **For the Operator to decide:**
 
-1. Which assistants must be able to make an Item: only coding agents with a shell, or the consumer chat apps too? Making
-   an Item from the phone alone depends on this.
-2. How is an Item installed: opening a file, the share sheet, a push from a computer, or something else?
-3. When do key-protected sources arrive, now that the step that held them is gone?
-4. What is an "Item" called in the app? The Operator has left the word open.
+1. How does an Item get from the chat app to the phone's Library? It has to work on the phone alone. What the chat apps
+   allow decides the answer: a file or a link needs no server, while a connector probably needs a small one, which the
+   first release otherwise does without.
+2. What is an "Item" called in the app? The word has to cover a report, an overview, a feed, an alert and
+   a widget, on the phone and on Windows.
 
 **Assumed in this draft from the arbiter's recommendations, not confirmed:**
 
