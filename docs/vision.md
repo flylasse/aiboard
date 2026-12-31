@@ -1,6 +1,7 @@
 # Vision: AIBoard
 
-**Status:** Draft for the Operator's review, 2026-12-30.
+**Status:** Draft for the Operator's review, 2026-12-30. Not approved: one open question could decide whether AIBoard
+is built at all. See [The big one](#the-big-one-is-aiboard-needed-at-all).
 
 This vision is drawn from the [initial design ideas](brainstorming/initial-design-ideas.md) and follows the most
 recent decision on every point. Points the Operator has not ruled on are listed under [Open points](#open-points),
@@ -186,6 +187,83 @@ These are proposed in this draft, mostly from the tests the design ideas ask for
 | **Decision, later on December 30** | The in-app Prompt Studio is dropped: the assistants already do that and have begun making simple widgets themselves. Making happens there; running, showing, alerting and guarding happen here. |
 
 ## Open points
+
+### The big one: is AIBoard needed at all?
+
+*Raised by the Operator on December 30, 2026. Not answered. The Operator will do this evaluation.*
+
+If the I-80 Donner Pass report can already be built and kept running some other way, there is little reason to write a
+new app. Before this vision is approved, the alternatives below are to be tried against it, and what their makers are
+likely to add in the near term is to be weighed. Until then the rest of this vision is conditional.
+
+**The test.** Build the Donner Pass report with each alternative that could plausibly carry it: many public sources, the
+current status in each direction, what changed in the last 48 hours, the risk for the coming days, and an alert when
+chains or a closure begin. Then judge the result against this vision's goals:
+
+- *Made by describing it:* no data paths wired and no parser written by hand.
+- *Truth:* a fixed rule decides the status and the alert, age is judged by the data's own time, and a failed read is
+  not shown as "nothing to report".
+- *Alerts:* on a crossing, also overnight and with nothing on the home screen.
+- *The phone:* its own readings, and taps that open or switch a setting. The Donner report needs neither, so try the
+  strip with USB debugging as well.
+- *Cost and pace:* what one refresh costs, how often it may happen, and what stops it, such as a daily limit or a week
+  without opening the app.
+- *Consent and privacy:* what it may read is shown and enforced, and private data stays on the phone.
+- *"Why does it say that?":* the source, its time and the rule can be seen.
+- *Independence:* it does not depend on one AI provider or one phone maker.
+
+**The alternatives.** The notes say what was known on December 30, 2026. None of it has been tested, and "believed"
+marks what was not checked against a source.
+
+| Alternative | What it is | Known so far, and what to find out |
+|---|---|---|
+| **AI assistants' own widgets and scheduled work** | | |
+| Claude widgets and scheduled tasks (Anthropic) | Claude builds a home-screen widget from a chat request. In beta on paid plans since December 14, 2026. | A widget refreshes every 15 to 60 minutes and may ask Claude 30 times a day. It reads one connected app, or websites the user approves, but not sites that need a key and not the phone's location. A timer or reminder on it does not notify. It stops updating after a week without opening the app. *Find out:* several websites in one widget, any alert on a value, and how it shows old or failed data. |
+| Create My Widget and Scheduled Actions (Google Gemini) | A Google app that builds a widget from a description, announced in May 2026. | Reported on recent Pixel and Galaxy phones only, drawing on the web and on Google's apps, with at most five widgets. *Find out:* how often it refreshes, what it can read, and whether it alerts. |
+| ChatGPT Tasks and Pulse (OpenAI) | Prompts that run on a schedule, with the result as a notification or a briefing. | No home-screen widget with live data was found for Android. Each run is believed to be a model run. Pulse was not checked. |
+| Phone makers' own: Nothing Essential Apps, Samsung Now Brief | Widgets built from a prompt, or a daily briefing, tied to that maker's phones. | Nothing's are in beta on its own phones. Samsung's was not checked. |
+| Others: Perplexity Tasks, Microsoft Copilot, Proton Lumo | Scheduled searches and briefings. | Not checked. |
+| **Automation and widget apps on the phone** | | |
+| Tasker, with its AI Generator and Widget v2 | The long-standing Android automation app. Since 2025 it builds projects and widgets from a prompt, with the user's own Gemini or OpenRouter key. | Believed able to read web sources on a schedule, notify on a condition, read phone state and switch settings. It is the closest existing thing to AIBoard's phone side, and the design ideas never compared it. *Find out:* whether it can carry the Donner report, and whether the result can be trusted without reading the task it wrote. |
+| KWGT (Kustom) | A widget maker with formulas that can read web data. | Believed to be display only, with alerts left to another app, and made by hand. |
+| MacroDroid, Automate, HTTP Shortcuts | Simpler automation apps with web requests and notifications. | Not checked. |
+| Signalboard | The Operator's own earlier app. | It already shows clocks, phone readings with the USB debugging tap, exchange rates and the exit address. *Find out:* what it still lacks if an assistant writes its configuration through a Skill. |
+| **Monitors and dashboards that run elsewhere** | | |
+| Home Assistant with its Android app | A self-hosted hub with sensors read from web sources, rules, alerts and dashboards. Its phone app adds widgets, notifications and the phone's own sensors. | Believed to need a server that is always on. Its widgets refresh about every 30 minutes by default. Setting it up is technical, though an assistant could write the configuration. |
+| Page and feed watchers: changedetection.io, Distill, Visualping | Watch a page or a feed and notify when it changes. | Believed to watch one source at a time, with no combined status. |
+| Workflow services: n8n, Zapier, IFTTT, Make | Fetch on a schedule, test a condition, notify. | They run in the cloud and have no home-screen card of their own. Several are believed to build a workflow from a prompt. |
+| The status-feeds prototype | The Operator's own cloud service, which already produces the Donner report. | It works today and was built in an afternoon. It has no phone side beyond a web card, and each new report is new code. |
+| **A one-off program each time** | | |
+| A coding agent writes a small app or service for each report | How the Donner prototype was made. Pages that an assistant publishes or installs belong here too. | The cost of each one has fallen and keeps falling. *Find out:* whether a shared runtime is still worth having when every report can be its own small program. |
+| **An app that already answers the one question** | | |
+| Road, transit, currency and security apps | For example a road agency's app for chain controls, or a currency app's rate alert. | To be checked for each question the Operator really has. They do not combine, and each has its own idea of an alert. |
+
+**What to watch in the near term.** For the assistants' widgets: notifications, more than one source or connected app,
+the phone's own readings, sites that need a key, the end of the beta, and reaching more phones. Claude's widgets were
+two weeks old when this was written.
+
+**What the answer can do to this vision:**
+
+- An alternative carries the Donner report and the phone strip well enough: AIBoard is not built.
+- An existing app can run what an assistant designs: AIBoard shrinks to a Skill and a checker for that app.
+- Gaps remain: those gaps become the Mission's statement of what AIBoard is for, in place of the present list.
+
+**Already in doubt.** The Mission lists "no model call on a schedule" among the things the assistants do not cover.
+Anthropic's page gives a refresh every 15 to 60 minutes but only 30 requests to Claude a day, so most refreshes cannot
+be model calls. The list stays as it is until the evaluation is done.
+
+**Worth noting in the same pass.** The first release assumes that a consumer chat app, on the phone, can read a raw
+source, run a check and hand over a file. Nothing has confirmed it.
+
+**Starting points:**
+[Claude widgets on Android](https://support.claude.com/en/articles/18999073),
+[Claude widgets announcement](https://claude.com/blog/make-widgets),
+[Google: create custom widgets](https://support.google.com/android/answer/18956860),
+[Tasker AI Generator (community site)](https://www.taskerpedia.dedyn.io/features/ai-generator),
+[Nothing Essential Apps](https://techcrunch.com/2025/09/30/nothing-launches-ai-tool-for-building-mini-apps-using-prompts/),
+[Home Assistant Android widgets](https://companion.home-assistant.io/docs/integrations/android-widgets).
+
+### Smaller points
 
 **For the Operator to decide:**
 
