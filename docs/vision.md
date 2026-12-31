@@ -95,11 +95,13 @@ The first release, called *Wire, Glass & Skill* in the design ideas, runs entire
 
 These are wanted, or possible, but not part of the first release. The first release must leave room for them.
 
-- **Sources that need a key or a sign-in**, with the secret held on the phone and never shown to a model.
+- **Sources that need a key or a sign-in**, with the secret held on the Operator's own device and never
+  shown to a model.
 - **Changing an Item inside the app** instead of rebuilding it.
-- **The same Library on a Windows desktop**, for Items that do not depend on the phone.
+- **The same Library on a Windows desktop**, in an application of its own, for Items that do not depend on the phone.
+  Whether it runs Items itself or shows what the cloud has worked out is left open.
 - **Running chosen Items around the clock in the cloud**, opted into per Item. This is the cure for alerts that a
-  sleeping phone delivers late.
+  sleeping phone delivers late, and it leaves the phone and the desktop with little more to do than show the result.
 - **Actions on systems outside the phone**, such as smart-home controls or webhooks.
 - **Sharing Items between people.** Installing one's own Item from one's own assistant is not sharing, and is in the
   first release.
@@ -119,18 +121,26 @@ These are wanted, or possible, but not part of the first release. The first rele
 
 ## Constraints
 
-- **Android phone, no backend.** Everything in the first release works without a server of AIBoard's own.
+- **Android phone, no backend, at first.** Everything in the first release works without a server of AIBoard's own.
 - **Android sets the limits.** The system delays background work, Samsung's version most of all, and forbids some
   switches such as Wi-Fi. An alert comes as soon as the phone notices the change, which can be late overnight. AIBoard
   shows when it last checked instead of hiding this.
 - **Installed directly at first.** The first release is sideloaded for one Operator, and one-time setup through a
   computer is acceptable.
-- **Personal data stays on the phone.** It goes to a model or another service only if the Operator allows it for that
-  Item. Secrets never reach a model.
+- **Personal data stays on the phone.** It goes to a model, another service or another place where Items run only if the
+  Operator allows it for that Item. Secrets never reach a model.
 - **Outside content is data, never instructions.** Nothing a web page says can widen what an Item may do.
 - **Independent of any one AI provider**, for making Items and for wording them at run time.
-- **Items are not tied to Android** in how they are described, so that the later desktop and cloud placements do not
-  mean remaking them.
+- **One shared core, light clients.** What is the same everywhere is kept apart from what belongs to one platform, from
+  the first release on. Nothing for Windows or the cloud is built now, but adding either must not mean remaking Items or
+  rewriting the core.
+  - *An Item* is described without reference to Android. It says which phone readings it needs, so it is clear where
+    else it could run.
+  - *The core* turns source data into facts, applies the rules, decides alerts and checks Items. It does not depend on
+    Android, a screen or a particular place to run.
+  - *A client* shows facts and handles what only its platform can do, such as widgets, notifications, phone readings
+    and background scheduling. It holds no rules of its own about what is true.
+  - *Showing an Item and running it are separate*, so that a client can later show facts that were worked out elsewhere.
 - **Small enough for one person** to build and maintain with AI coding tools. Signalboard is the warning.
 - **Specification first.** AIBoard is developed with the AI Unified Process. The specification in `docs/` is the source
   of truth, and the design ideas are evidence of intent.
@@ -148,6 +158,7 @@ These are proposed in this draft, mostly from the tests the design ideas ask for
   calls and no extra alerts.
 - No Item is found showing old data as fresh, or a wrong status. Faults planted on purpose, such as swapped directions or
   an outdated timestamp, are caught before the Item can be saved.
+- The same Item, given the same saved data, produces the same facts and alerts on a computer as on the phone.
 - When a source changes its format, the Item says so before the Operator finds out some other way.
 - At least two assistants from different providers can make an Item that passes the Gate.
 
